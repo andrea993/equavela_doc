@@ -91,7 +91,7 @@
 <tr><td><code>≡</code></td><td>Global definition: the name has the value everywhere in the worksheet, also above.</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>~</kbd></td></tr>
 <tr><td><code>=</code></td><td>Numeric evaluation: shows the value.</td><td><kbd>=</kbd></td></tr>
 <tr><td><code>→</code></td><td>Symbolic evaluation: shows the expression transformed symbolically.</td><td><kbd>Ctrl</kbd>+<kbd>.</kbd></td></tr>
-<tr><td><strong>=</strong> (bold)</td><td>Boolean equality: 1 when both sides are equal, 0 otherwise. Used in conditions and solve blocks.</td><td><kbd>Ctrl</kbd>+<kbd>=</kbd></td></tr>
+<tr><td><strong>=</strong> (bold)</td><td>Boolean equality: 1 when both sides are equal, 0 otherwise. Used in conditions and solve blocks. Matrices are compared whole: two matrices are equal when they have the same size and the same elements, and a matrix never equals a number, so the result is always a single 1 or 0 (<code>≠</code> alike). To compare element by element use vectorize: <code>vectorize(A <strong>=</strong> B)</code> is the matrix of 1s and 0s.</td><td><kbd>Ctrl</kbd>+<kbd>=</kbd></td></tr>
 <tr><td><code>←</code></td><td>Local assignment inside a program.</td><td><kbd>{</kbd></td></tr>
 </tbody>
 </table>
@@ -109,7 +109,7 @@
 <tr><td><kbd>\</kbd></td><td>Square root. The Operators panel also has the n-th root.</td></tr>
 <tr><td><kbd>|</kbd></td><td>Absolute value, magnitude of a complex number, determinant of a square matrix, length of a vector.</td></tr>
 <tr><td><kbd>!</kbd> <kbd>%</kbd></td><td>Factorial; percent (one hundredth).</td></tr>
-<tr><td><kbd>&lt;</kbd> <kbd>&gt;</kbd>, <kbd>Ctrl</kbd>+<kbd>9</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>Comparisons <code>&lt;</code> <code>&gt;</code> <code>≤</code> <code>≥</code>; <code>≠</code> is on the Operators panel.</td></tr>
+<tr><td><kbd>&lt;</kbd> <kbd>&gt;</kbd>, <kbd>Ctrl</kbd>+<kbd>9</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>Comparisons <code>&lt;</code> <code>&gt;</code> <code>≤</code> <code>≥</code>; <code>≠</code> is on the Operators panel. Between two matrices of the same size, or a matrix and a number, <code>&lt;</code> <code>&gt;</code> <code>≤</code> <code>≥</code> compare element by element and give a matrix of 1s and 0s.</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Space</kbd></td><td>A blank space between two parts of a formula, for writing only: <code>∀ ␣ θ ∈ ℝ</code> is drawn ∀ θ ∈ ℝ. A region with a space is not calculated.</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>&amp;</kbd>, <kbd>@</kbd>, <kbd>!</kbd>, <kbd>%</kbd></td><td>Logical and <code>∧</code>, or <code>∨</code>, not <code>¬</code>, exclusive or <code>⊕</code>.</td></tr>
 <tr><td><kbd>[</kbd></td><td>After an operand: an index <code>v[i]</code>. On an empty placeholder: a matrix.</td></tr>

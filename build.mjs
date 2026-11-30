@@ -121,7 +121,7 @@ for (const key of common.keys) bind(key.ctx, key.cmd, named(key));
 for (const [ch, cmd] of Object.entries(common.chars)) bind("math", cmd, ch);
 const keyCell = (keys) => (keys.length ? keys.map((k) => k.split(/(?<=.)\+(?=.)/).map((part) => `<kbd>${escape(part)}</kbd>`).join("+")).join(" or ") : "—");
 const keyboardBody = `<h1>Keyboard shortcuts</h1>
-<p>Equavela has one table of shortcuts for every keyboard layout. A shortcut is a character: <kbd>Ctrl</kbd>+<kbd>[</kbd> is <kbd>Ctrl</kbd> and the character <kbd>[</kbd>, typed with the keys your layout uses for it. On the Italian layout it is <kbd>Ctrl</kbd>+<kbd>AltGr</kbd>+<kbd>è</kbd>, and <kbd>Ctrl</kbd>+<kbd>=</kbd> is <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd>. A layout without the character has no shortcut for it: run the command from the ribbon or the <strong>Commands</strong> palette (<kbd>Ctrl</kbd>+<kbd>K</kbd>), which shows the shortcuts next to each command. <em>Help › Keyboard shortcuts</em> prints them.</p>
+<p>Every command can also be run from the ribbon or the <strong>Commands</strong> palette (<kbd>Ctrl</kbd>+<kbd>K</kbd>), which shows the shortcuts next to each command. <em>Help › Keyboard shortcuts</em> prints them.</p>
 ${Object.entries(CONTEXTS)
   .map(([ctx, label]) => {
     const rows = [...bindings.values()].filter((row) => row.ctx === ctx);

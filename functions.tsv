@@ -57,6 +57,8 @@ Ucheb		Chebyshev polynomial of the second kind U<sub>n</sub>(x) by its recurrenc
 Her		Physicists' Hermite polynomial H<sub>n</sub>(x) (H<sub>1</sub>(x) = 2x).
 Lag		Laguerre polynomial L<sub>n</sub>(x).
 δ		Kronecker delta: 1 when <code>m = n</code>, otherwise 0.
+δ_ℝ		Dirac delta, written δ with the subscript ℝ (type <code>δ_ℝ</code>). Evaluated with <code>=</code> it is 0 for a real <code>t ≠ 0</code>, with the inverse unit of <code>t</code>; at 0 it has no value and is an error. In a definite integral each term <code>w(x)·δ_ℝ(g(x))</code>, with <code>g</code> linear in <code>x</code>, is sifted: it gives <code>w(x₀)/|g′|</code> at the root <code>x₀</code> of <code>g</code> inside the limits, half of it at a limit. With <code>→</code> it is SymPy's <code>DiracDelta</code>: <code>invlaplace</code> of <code>3·s + 1</code> gives <code>3·d/dt δ_ℝ(t) + δ_ℝ(t)</code>, and <code>δ_ℝ(0)</code> stays unevaluated.
+δ_ℤ		Kronecker delta at 0, written δ with the subscript ℤ (type <code>δ_ℤ</code>): 1 when the integer <code>n</code> is 0, otherwise 0. <code>δ_ℤ(m − n)</code> equals <code>δ(m, n)</code>.
 Φ		Heaviside step. <code>Φ(0) = 0.5</code>, where some definitions use 0 or 1.
 ε		The Levi-Civita symbol of rank 3: +1 for an even permutation of the indices, −1 for an odd one, 0 when two are equal. The indices run from <code>ORIGIN</code> to <code>ORIGIN + 2</code>.
 # ---- Trigonometric ----

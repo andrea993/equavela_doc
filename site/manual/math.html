@@ -91,7 +91,7 @@
 <tr><td><code>≡</code></td><td>Global definition: the name has the value everywhere in the worksheet, also above.</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>~</kbd></td></tr>
 <tr><td><code>=</code></td><td>Numeric evaluation: shows the value.</td><td><kbd>=</kbd></td></tr>
 <tr><td><code>→</code></td><td>Symbolic evaluation: shows the expression transformed symbolically.</td><td><kbd>Ctrl</kbd>+<kbd>.</kbd></td></tr>
-<tr><td><strong>=</strong> (bold)</td><td>Boolean equality: 1 when both sides are equal, 0 otherwise. Used in conditions and solve blocks. Matrices are compared whole: two matrices are equal when they have the same size and the same elements, and a matrix never equals a number, so the result is always a single 1 or 0 (<code>≠</code> alike). To compare element by element use vectorize: <code>vectorize(A <strong>=</strong> B)</code> is the matrix of 1s and 0s.</td><td><kbd>Ctrl</kbd>+<kbd>=</kbd></td></tr>
+<tr><td><strong>=</strong> (bold)</td><td>Boolean equality: 1 when both sides are equal, 0 otherwise. Used in conditions and solve blocks. Matrices are compared whole: two matrices are equal when they have the same size and the same elements, a matrix never equals a number, and a string never equals a number (<code>1 <strong>=</strong> ""</code> is 0), so the result is always a single 1 or 0 (<code>≠</code> alike). <code>&lt;</code> <code>&gt;</code> <code>≤</code> <code>≥</code> need two values of the same type. To compare element by element use vectorize: <code>vectorize(A <strong>=</strong> B)</code> is the matrix of 1s and 0s.</td><td><kbd>Ctrl</kbd>+<kbd>=</kbd></td></tr>
 <tr><td><code>←</code></td><td>Local assignment inside a program.</td><td><kbd>{</kbd></td></tr>
 </tbody>
 </table>

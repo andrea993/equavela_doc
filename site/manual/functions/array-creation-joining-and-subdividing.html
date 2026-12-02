@@ -77,12 +77,24 @@
 <main>
 <p class="crumbs"><a href="index.html">Functions</a></p>
 <h1>Array creation, joining and subdividing</h1>
-<p class="toc"><a href="#f-augment"><code>augment</code></a> <a href="#f-diag"><code>diag</code></a> <a href="#f-identity"><code>identity</code></a> <a href="#f-logpts"><code>logpts</code></a> <a href="#f-logspace"><code>logspace</code></a> <a href="#f-matrix"><code>matrix</code></a> <a href="#f-stack"><code>stack</code></a> <a href="#f-submatrix"><code>submatrix</code></a> <a href="#f-vec"><code>vec</code></a></p>
+<p class="toc"><a href="#f-augment"><code>augment</code></a> <a href="#f-CreateMesh"><code>CreateMesh</code></a> <a href="#f-CreateSpace"><code>CreateSpace</code></a> <a href="#f-diag"><code>diag</code></a> <a href="#f-identity"><code>identity</code></a> <a href="#f-logpts"><code>logpts</code></a> <a href="#f-logspace"><code>logspace</code></a> <a href="#f-matrix"><code>matrix</code></a> <a href="#f-stack"><code>stack</code></a> <a href="#f-submatrix"><code>submatrix</code></a> <a href="#f-vec"><code>vec</code></a></p>
 <section class="function" id="f-augment">
 <h3><code>augment</code></h3>
 <p class="signature"><code>augment(A, B, C, …)</code></p>
 <p>Places arrays side by side, left to right.</p>
 <dl><dt>Julia</dt><dd><code>Base.hcat</code></dd><dt>Notes</dt><dd>Places arrays side by side; a scalar counts as a 1 × 1 block. All arguments need the same number of rows.</dd></dl>
+</section>
+<section class="function" id="f-CreateMesh">
+<h3><code>CreateMesh</code></h3>
+<p class="signature"><code>CreateMesh(F, [s0, s1, t0, t1], [sgrid, tgrid], [fmap])</code></p>
+<p>Nested [X; Y; Z] of the coordinate matrices of the surface F(s, t), or of z = F(x, y).</p>
+<dl><dt>Notes</dt><dd><code>CreateMesh(F, s0, s1, t0, t1, sgrid, tgrid)</code> gives the nested <code>[X; Y; Z]</code> of the coordinate matrices of a surface: <code>F(s, t)</code> returns the three coordinates of a point, or only z over x = s and y = t; three functions <code>F1, F2, F3</code> may give one coordinate each. The limits default to −5 and 5, the grid sizes to 20, and an optional last function maps each point to Cartesian coordinates.</dd></dl>
+</section>
+<section class="function" id="f-CreateSpace">
+<h3><code>CreateSpace</code></h3>
+<p class="signature"><code>CreateSpace(F, [t0, t1], [tgrid], [fmap])</code></p>
+<p>Nested [X; Y; Z] of the coordinate vectors of the space curve F(t).</p>
+<dl><dt>Notes</dt><dd><code>CreateSpace(F, t0, t1, tgrid)</code> gives the nested <code>[X; Y; Z]</code> of the coordinate vectors of a space curve: <code>F(t)</code> returns the three coordinates of a point, for <code>tgrid</code> values of t from <code>t0</code> to <code>t1</code>. Three functions may give one coordinate each; the defaults and the optional map are those of <code>CreateMesh</code>.</dd></dl>
 </section>
 <section class="function" id="f-diag">
 <h3><code>diag</code></h3>

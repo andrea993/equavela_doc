@@ -93,11 +93,16 @@
 <li><strong>Type</strong>: XY, Polar or Contour.</li>
 <li><strong>Traces</strong>: <em>Add trace</em> (also <kbd>Shift</kbd>+<kbd>Enter</kbd> in a y expression; in an x expression it goes on to the x of the next trace, adding one after the last, so each trace can have its own x), <em>Remove trace</em>, and the list of traces. Click a trace on the plot, or its expression, to select it.</li>
 <li><strong>Trace</strong>: its y and x expressions, and whether it uses the left or the right y axis.</li>
-<li><strong>Trace type</strong>: Line, Stem, Bar or Step. Stems and bars start at zero.</li>
+<li><strong>Trace type</strong>: Line, Stem, Bar, Step or Error. Stems and bars start at zero; an error trace draws error bars (see <a href="#error-bars">Error bars</a>).</li>
 <li><strong>Style</strong>: lines, markers or both; the line style, width and colour; the marker shape, size and colour; whether the trace appears in the legend and its legend label.</li>
 <li><strong>Axes</strong>: logarithmic x, y and right y axes, <em>Auto scale</em> (forget the typed limits), axes through the origin, grid and grid spacing.</li>
 <li><strong>Labels</strong>: the plot title, the axis titles and a display unit for each axis.</li>
 </ul>
+
+<h2 id="error-bars">Error bars</h2>
+<p>An <strong>error trace</strong> draws one vertical error bar per point. Put the bar positions, a vector, in the x placeholder, and a matrix with <strong>two columns</strong> in the y placeholder: each row holds the two ends of one bar, in either order. Then choose <em>Error</em> under <em>Trace type</em>. For example, with <code>X</code> the vector <code>[1, 3, 5]</code> and <code>E</code> the matrix with rows <code>3.9, 2.5</code>, <code>5.2, 3.5</code> and <code>3.6, 1.9</code>, the plot draws a bar from 2.5 to 3.9 at 1, from 3.5 to 5.2 at 3 and from 1.9 to 3.6 at 5.</p>
+<p>From measured values <code>Y</code> and their uncertainties <code>σ</code>, the matrix is <code>augment(Y − σ, Y + σ)</code>. To show the measured values too, add a second trace with <code>X</code> and <code>Y</code>, drawn with markers.</p>
+<p>The bars take the colour, width and line style of the trace, with a short solid cap at both ends that keeps its size when you zoom. With <em>Markers</em> in the style, the trace's markers are drawn at both ends. A row with a missing end (<code>NaN</code>) draws no bar. Both columns must have the same unit, and a display unit converts both ends.</p>
 
 <h2 id="axes">Limits, titles and units</h2>
 <p>An axis limit is a number or a math expression, such as <code>2·π</code> or <code>L/2</code>, calculated like any region. Limits may carry units. A <strong>display unit</strong> on an axis converts its numbers: a y axis with data in metres and the unit <code>mm</code> shows millimetres. All values on one axis must have compatible dimensions. On a logarithmic axis, zero and negative values are left out.</p>

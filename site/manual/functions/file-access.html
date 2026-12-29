@@ -189,7 +189,7 @@
 <section class="function" id="f-READPRN">
 <h3><code>READPRN</code></h3>
 <p class="signature"><code>READPRN(&quot;file&quot;)</code></p>
-<p>Reads numeric PRN and the reference application `.MATRIX` files with complex or string data.</p>
+<p>Reads numeric PRN files and `.MATRIX` files with complex or string data.</p>
 <dl><dt>Notes</dt><dd>Reads a structured data file: whitespace-separated numeric rows, or the block format that <code>WRITEPRN</code> uses for complex, string and nested matrices. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
 </section>
 <section class="function" id="f-READRGB">
@@ -261,7 +261,7 @@
 <section class="function" id="f-WRITEPRN">
 <h3><code>WRITEPRN</code></h3>
 <p class="signature"><code>WRITEPRN(&quot;file&quot;, M, [rows, [cols]])</code></p>
-<p>Writes numeric PRN, or a the reference application `.MATRIX` file for complex or string data, and returns the selected matrix.</p>
+<p>Writes numeric PRN, or a `.MATRIX` file for complex or string data, and returns the selected matrix.</p>
 <dl><dt>Notes</dt><dd>Writes a matrix as structured data: real numbers as rows with <code>PRNCOLWIDTH</code> columns of width and <code>PRNPRECISION</code> significant digits; complex, string or nested matrices in a block format that <code>READPRN</code> reads back. Returns the matrix written. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
 </section>
 <section class="function" id="f-WRITERGB">

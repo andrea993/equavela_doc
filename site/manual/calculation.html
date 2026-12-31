@@ -93,6 +93,7 @@
 
 <h2 id="functions">User functions</h2>
 <p>Define a function by writing its parameters after the name: <code>f(x) := x² + 1</code>, <code>area(b, h) := b·h/2</code>. Call it like a built-in: <code>f(3) = 10</code>. A function sees the definitions above its own definition, not those above the call, so redefining a variable after the function was defined does not change the function. Functions can take vectors, matrices, quantities with units, strings and other functions as arguments, and can return any of them. A function can call itself (recursion).</p>
+<p>The last parameters can be <strong>optional</strong>: give them a default value with the local assignment, <code>f(x, n ← 2) := xⁿ</code>. Then <code>f(3) = 9</code> and <code>f(3, 3) = 27</code>. A default can be any expression; it can use the parameters before it and the names of the worksheet (<code>g(v, k ← rows(v))</code>, <code>h(x, tol ← TOL)</code>), and is calculated at each call that leaves the argument out. A parameter without a default cannot follow one that has it. Type <kbd>{</kbd> for <code>←</code>.</p>
 <p>A function whose body is a program can use local variables, loops and conditions; see <a href="programs.html">Programs</a>.</p>
 
 <h2 id="derivatives">Numeric derivatives: the Differentiation tab</h2>

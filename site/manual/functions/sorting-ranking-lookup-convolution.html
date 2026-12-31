@@ -110,21 +110,21 @@
 </section>
 <section class="function" id="f-hlookup">
 <h3><code>hlookup</code></h3>
-<p class="signature"><code>hlookup(z, A, r, [modifier | f])</code></p>
+<p class="signature"><code>hlookup(z, A, r, [modifier | f], [tol])</code></p>
 <p>Searches the first row of A, returns row r entries.</p>
 <dl><dt>Notes</dt><dd>Searches the first row of <code>A</code> and returns row <code>r</code> of the matching columns, as a column vector.</dd></dl>
 </section>
 <section class="function" id="f-lookup">
 <h3><code>lookup</code></h3>
-<p class="signature"><code>lookup(z, A, B, [modifier | f])</code></p>
+<p class="signature"><code>lookup(z, A, B, [modifier | f], [tol])</code></p>
 <p>Finds z in A, returns entries of B at the same positions as a column-wise vector.</p>
-<dl><dt>Notes</dt><dd>The elements of <code>B</code> at the positions where <code>A</code> matches <code>z</code> (with the modifiers of <code>match</code>), as a column in column-wise order. <code>A</code> and <code>B</code> must have the same size.</dd></dl>
+<dl><dt>Notes</dt><dd>The elements of <code>B</code> at the positions where <code>A</code> matches <code>z</code> (with the modifiers and the tolerance of <code>match</code>), as a column in column-wise order. <code>A</code> and <code>B</code> must have the same size.</dd></dl>
 </section>
 <section class="function" id="f-match">
 <h3><code>match</code></h3>
-<p class="signature"><code>match(z, A, [modifier | f])</code></p>
+<p class="signature"><code>match(z, A, [modifier | f], [tol])</code></p>
 <p>Indices of matching elements, nested array for matrices, column-wise.</p>
-<dl><dt>Notes</dt><dd>The indices of the elements of <code>A</code> equal to <code>z</code>, counted from <code>ORIGIN</code>. For a matrix each match is a vector <code>[row; column]</code>, scanned column by column. An optional modifier selects otherwise: <code>"eq"</code>, <code>"not"</code>, <code>"gt"</code>, <code>"lt"</code>, <code>"geq"</code>, <code>"leq"</code>, <code>"near"</code> (closest values) or <code>"range"</code> (the interval of an ascending vector that holds <code>z</code>), or a function <code>f(element, z)</code>. No match is an error (so a <code>try</code> can catch it). Julia equivalent: <code>findall</code>, whose indices start at 1.</dd></dl>
+<dl><dt>Notes</dt><dd>The indices of the elements of <code>A</code> equal to <code>z</code>, counted from <code>ORIGIN</code>. For a matrix each match is a vector <code>[row; column]</code>, scanned column by column. An optional modifier selects otherwise: <code>"eq"</code>, <code>"not"</code>, <code>"gt"</code>, <code>"lt"</code>, <code>"geq"</code>, <code>"leq"</code>, <code>"near"</code> (closest values) or <code>"range"</code> (the interval of an ascending vector that holds <code>z</code>), or a function <code>f(element, z)</code>. The optional tolerance <code>tol</code>, 0 by default, accepts the elements that differ from <code>z</code> by at most <code>tol</code>: <code>match(z, A, 0.01)</code>; it applies to the default comparison, <code>"eq"</code> and <code>"not"</code>. No match is an error (so a <code>try</code> can catch it). Julia equivalent: <code>findall</code>, whose indices start at 1.</dd></dl>
 </section>
 <section class="function" id="f-order">
 <h3><code>order</code></h3>
@@ -158,13 +158,13 @@
 </section>
 <section class="function" id="f-vhlookup">
 <h3><code>vhlookup</code></h3>
-<p class="signature"><code>vhlookup(z1, z2, A, [modifier | f])</code></p>
+<p class="signature"><code>vhlookup(z1, z2, A, [modifier | f], [tol])</code></p>
 <p>Entry at intersection of z1 (first column) and z2 (first row).</p>
 <dl><dt>Notes</dt><dd>The element at the first row whose first entry matches <code>z1</code> and the first column whose first entry matches <code>z2</code>.</dd></dl>
 </section>
 <section class="function" id="f-vlookup">
 <h3><code>vlookup</code></h3>
-<p class="signature"><code>vlookup(z, A, c, [modifier | f])</code></p>
+<p class="signature"><code>vlookup(z, A, c, [modifier | f], [tol])</code></p>
 <p>Searches the first column of A, returns column c entries.</p>
 <dl><dt>Notes</dt><dd>Searches the first column of <code>A</code> for <code>z</code> and returns column <code>c</code> (counted from <code>ORIGIN</code>) of the matching rows.</dd></dl>
 </section>

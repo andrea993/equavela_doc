@@ -82,7 +82,7 @@
 <h3><code>APPENDPRN</code></h3>
 <p class="signature"><code>APPENDPRN(&quot;file&quot;, M)</code></p>
 <p>Appends numeric rows to PRN, serialized within the kernel process, and returns M.</p>
-<dl><dt>Notes</dt><dd>Appends the rows of <code>M</code> to a structured data file (the columns must match) and returns <code>M</code>. Writes are serialised, so a loop can log results safely. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
+<dl><dt>Notes</dt><dd>Appends the rows of <code>M</code> to a structured data file (the columns must match) and returns <code>M</code>. Writes are serialised, so a loop can log results safely. A relative file name is relative to the worksheet's folder (<code>CWD</code>). It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-GETWAVINFO">
 <h3><code>GETWAVINFO</code></h3>
@@ -214,73 +214,73 @@
 <h3><code>WRITE_HLS</code></h3>
 <p class="signature"><code>WRITE_HLS(&quot;file&quot;, M)</code></p>
 <p>Writes HLS image.</p>
-<dl><dt>Julia</dt><dd><code>Colors.HSL</code></dd><dt>Notes</dt><dd>Writes a colour image from hue, lightness and saturation planes side by side.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Colors.HSL</code></dd><dt>Notes</dt><dd>Writes a colour image from hue, lightness and saturation planes side by side. It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-WRITE_5fHSV">
 <h3><code>WRITE_HSV</code></h3>
 <p class="signature"><code>WRITE_HSV(&quot;file&quot;, M)</code></p>
 <p>Writes HSV image.</p>
-<dl><dt>Julia</dt><dd><code>Colors.HSV</code></dd><dt>Notes</dt><dd>Writes a colour image from hue, saturation and value planes.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Colors.HSV</code></dd><dt>Notes</dt><dd>Writes a colour image from hue, saturation and value planes. It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-WRITEBIN">
 <h3><code>WRITEBIN</code></h3>
 <p class="signature"><code>WRITEBIN(&quot;file&quot;, &quot;type&quot;, endian, M)</code></p>
 <p>Writes binary data.</p>
-<dl><dt>Notes</dt><dd>Writes a matrix as raw binary data of the given type and byte order. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
+<dl><dt>Notes</dt><dd>Writes a matrix as raw binary data of the given type and byte order. A relative file name is relative to the worksheet's folder (<code>CWD</code>). It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-WRITEBMP">
 <h3><code>WRITEBMP</code></h3>
 <p class="signature"><code>WRITEBMP(&quot;file&quot;, M)</code></p>
 <p>Writes grayscale image.</p>
-<dl><dt>Julia</dt><dd><code>ImageMagick.save</code></dd><dt>Notes</dt><dd>Writes a matrix of grey levels (0 to 255) as a greyscale bitmap. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
+<dl><dt>Julia</dt><dd><code>ImageMagick.save</code></dd><dt>Notes</dt><dd>Writes a matrix of grey levels (0 to 255) as a greyscale bitmap. A relative file name is relative to the worksheet's folder (<code>CWD</code>). It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-WRITECSV">
 <h3><code>WRITECSV</code></h3>
 <p class="signature"><code>WRITECSV(&quot;file&quot;, M, [rows, [cols, [&quot;decsymb&quot;]]])</code></p>
 <p>Writes CSV.</p>
-<dl><dt>Julia</dt><dd><code>CSV.write</code></dd><dt>Notes</dt><dd>Writes a matrix as comma-separated values, optionally only the given rows and columns, with the chosen decimal symbol. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
+<dl><dt>Julia</dt><dd><code>CSV.write</code></dd><dt>Notes</dt><dd>Writes a matrix as comma-separated values, optionally only the given rows and columns, with the chosen decimal symbol. A relative file name is relative to the worksheet's folder (<code>CWD</code>). It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-WRITEEXCEL">
 <h3><code>WRITEEXCEL</code></h3>
 <p class="signature"><code>WRITEEXCEL(&quot;file&quot;, M, [rows, [cols]], [&quot;range&quot;])</code></p>
 <p>Writes an .xls or .xlsx range.</p>
-<dl><dt>Julia</dt><dd><code>XLSX.writetable</code></dd><dt>Notes</dt><dd>Writes a matrix into an <code>.xlsx</code> or <code>.xls</code> workbook, optionally into a range such as <code>"Sheet1!B2"</code>. An existing <code>.xls</code> with features that cannot be preserved safely is refused rather than damaged. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
+<dl><dt>Julia</dt><dd><code>XLSX.writetable</code></dd><dt>Notes</dt><dd>Writes a matrix into an <code>.xlsx</code> or <code>.xls</code> workbook, optionally into a range such as <code>"Sheet1!B2"</code>. An existing <code>.xls</code> with features that cannot be preserved safely is refused rather than damaged. A relative file name is relative to the worksheet's folder (<code>CWD</code>). It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-WRITEFILE">
 <h3><code>WRITEFILE</code></h3>
 <p class="signature"><code>WRITEFILE(&quot;file&quot;, M)</code></p>
 <p>Writes .ods/.xls/.xlsx or tab-delimited text.</p>
-<dl><dt>Julia</dt><dd><code>XLSX.writetable</code></dd><dt>Notes</dt><dd>Writes a matrix to a spreadsheet (<code>.ods</code>, <code>.xls</code>, <code>.xlsx</code>) or, for other extensions, to tab-delimited text. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
+<dl><dt>Julia</dt><dd><code>XLSX.writetable</code></dd><dt>Notes</dt><dd>Writes a matrix to a spreadsheet (<code>.ods</code>, <code>.xls</code>, <code>.xlsx</code>) or, for other extensions, to tab-delimited text. A relative file name is relative to the worksheet's folder (<code>CWD</code>). It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-WRITEODS">
 <h3><code>WRITEODS</code></h3>
 <p class="signature"><code>WRITEODS(&quot;file&quot;, M, [&quot;sheet&quot;])</code></p>
 <p>Updates a named sheet in an OpenDocument workbook while preserving other sheets and their existing workbook content.</p>
-<dl><dt>Notes</dt><dd>Writes a matrix into the named sheet of an OpenDocument workbook (the first sheet by default), creating the file if needed and keeping the other sheets and their content. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
+<dl><dt>Notes</dt><dd>Writes a matrix into the named sheet of an OpenDocument workbook (the first sheet by default), creating the file if needed and keeping the other sheets and their content. A relative file name is relative to the worksheet's folder (<code>CWD</code>). It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-WRITEPRN">
 <h3><code>WRITEPRN</code></h3>
 <p class="signature"><code>WRITEPRN(&quot;file&quot;, M, [rows, [cols]])</code></p>
 <p>Writes numeric PRN, or a `.MATRIX` file for complex or string data, and returns the selected matrix.</p>
-<dl><dt>Notes</dt><dd>Writes a matrix as structured data: real numbers as rows with <code>PRNCOLWIDTH</code> columns of width and <code>PRNPRECISION</code> significant digits; complex, string or nested matrices in a block format that <code>READPRN</code> reads back. Returns the matrix written. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
+<dl><dt>Notes</dt><dd>Writes a matrix as structured data: real numbers as rows with <code>PRNCOLWIDTH</code> columns of width and <code>PRNPRECISION</code> significant digits; complex, string or nested matrices in a block format that <code>READPRN</code> reads back. Returns the matrix written. A relative file name is relative to the worksheet's folder (<code>CWD</code>). It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-WRITERGB">
 <h3><code>WRITERGB</code></h3>
 <p class="signature"><code>WRITERGB(&quot;file&quot;, M)</code></p>
 <p>Writes packed RGB.</p>
-<dl><dt>Julia</dt><dd><code>ImageMagick.save</code></dd><dt>Notes</dt><dd>Writes a colour image from a matrix with the red, green and blue planes side by side.</dd></dl>
+<dl><dt>Julia</dt><dd><code>ImageMagick.save</code></dd><dt>Notes</dt><dd>Writes a colour image from a matrix with the red, green and blue planes side by side. It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-WRITETEXT">
 <h3><code>WRITETEXT</code></h3>
 <p class="signature"><code>WRITETEXT(&quot;file&quot;, M, [rows, [cols, [&quot;decsymb&quot;]]])</code></p>
 <p>Writes tab-delimited text.</p>
-<dl><dt>Notes</dt><dd>Writes a matrix as tab-delimited text, optionally only the given rows and columns, with the chosen decimal symbol. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
+<dl><dt>Notes</dt><dd>Writes a matrix as tab-delimited text, optionally only the given rows and columns, with the chosen decimal symbol. A relative file name is relative to the worksheet's folder (<code>CWD</code>). It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <section class="function" id="f-WRITEWAV">
 <h3><code>WRITEWAV</code></h3>
 <p class="signature"><code>WRITEWAV(&quot;file&quot;, s, b, M)</code></p>
 <p>Writes WAV with sample rate s and resolution b.</p>
-<dl><dt>Julia</dt><dd><code>WAV.wavwrite</code></dd><dt>Notes</dt><dd>Writes the columns of <code>M</code> as the channels of a WAV file with sample rate <code>s</code> (Hz) and resolution <code>b</code> (bits). A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
+<dl><dt>Julia</dt><dd><code>WAV.wavwrite</code></dd><dt>Notes</dt><dd>Writes the columns of <code>M</code> as the channels of a WAV file with sample rate <code>s</code> (Hz) and resolution <code>b</code> (bits). A relative file name is relative to the worksheet's folder (<code>CWD</code>). It runs only in a <a href="../julia.html#trust">trusted worksheet</a>.</dd></dl>
 </section>
 <footer class="manual-footer">Mathcad® is a registered trademark of PTC Inc. Equavela is an independent open-source project and is not affiliated with, endorsed by, or sponsored by PTC Inc.</footer>
 </main>

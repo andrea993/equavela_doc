@@ -52,6 +52,10 @@
 <ul>
 <li><code>f(i) =</code> shows a column of results, one per value of <code>i</code>.</li>
 <li><code>v[i] := i²</code> fills a vector element by element, and the right side may read earlier elements: <code>F[i] := F[i−1] + F[i−2]</code>.</li>
+<li>The range variables can be anywhere in the indices of the left side: <code>d[k + 1] := d[k]·2</code>, <code>L[i, j] := i + j</code>, <code>X⟨i + 1⟩ := [i; 2·i]</code>. With several of them, the one written first is the outer loop. A matrix of names fills several arrays together: <code>[q[i]; c[i]] := [i²; i³]</code>.</li>
+<li>On the right side an element is the one just calculated, while the name alone is the whole array from before the definition: <code>v[i] := v[i]/max(v)</code> divides every element by the same number.</li>
+<li><code>10·i + j =</code> with two range variables shows one value for each combination; the variable written first varies fastest.</li>
+<li>Inside a <a href="programs.html">program</a> nothing repeats by itself: write a <code>for</code> loop.</li>
 <li><code>∑[i] e</code> sums over all values of <code>i</code>.</li>
 <li>Defining a variable as an expression of a range variable (<code>x := i²</code>) is an error; use <code>vec(i)</code> to turn a range into a vector.</li>
 </ul>

@@ -15,6 +15,7 @@
 //                      app/src/keymap/*.json                     the keyboard table
 //                      app/src/catalog/commands.ts               the command titles
 //                      app/src/catalog/units.ts, kernel/*/src/units.tsv   the units
+//                      kernel/*/src/result-units.tsv             the units of the results
 //
 // `--check` fails when a catalogued function has no row in functions.tsv or the built site
 // differs from the sources.
@@ -78,6 +79,17 @@ for (const line of read(path.join(SRC, "functions.tsv")).split(/\r?\n/)) {
   if (!line || line.startsWith("#")) continue;
   const [name, julia = "", detail = ""] = line.split("\t");
   notes.set(name, { julia, detail });
+}
+// The functions that take data with units and the units of their results, read by the runtime too.
+const resultUnits = new Map();
+for (const runtime of fs.readdirSync(path.join(APP, "kernel"))) {
+  const file = path.join(APP, "kernel", runtime, "src/result-units.tsv");
+  if (!fs.existsSync(file)) continue;
+  for (const line of read(file).split(/\r?\n/)) {
+    if (!line || line.startsWith("#")) continue;
+    const [name, , units] = line.split("\t");
+    resultUnits.set(name, units.split(";").map((unit) => unit.trim()));
+  }
 }
 const missing = catalogue.filter((entry) => !notes.has(entry.name)).map((entry) => entry.name);
 const unknown = [...notes.keys()].filter((name) => !catalogue.some((entry) => entry.name === name));
@@ -268,12 +280,16 @@ function functionEntry(entry) {
         .map((item) => `<code>${escape(item)}</code>`)
         .join(", ")}</dd>`
     : "";
+  const described = (resultUnits.get(entry.name) ?? []).map((unit) =>
+    unit === "1" ? "a pure number" : `units of <code>${escape(unit)}</code>`,
+  );
+  const units = described.length ? `<dt>Units</dt><dd>The data may have units. Result: ${described.join("; ")}.</dd>` : "";
   const detail = note.detail ? `<dt>Notes</dt><dd>${note.detail}</dd>` : "";
   return `<section class="function" id="${anchor(entry.name)}">
 <h3><code>${escape(entry.name)}</code></h3>
 <p class="signature"><code>${escape(entry.signature)}</code></p>
 <p>${escape(entry.summary)}</p>
-<dl>${julia}${detail}</dl>
+<dl>${julia}${units}${detail}</dl>
 </section>`;
 }
 

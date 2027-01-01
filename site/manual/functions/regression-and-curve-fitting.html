@@ -100,7 +100,7 @@
 <h3><code>intercept</code></h3>
 <p class="signature"><code>intercept(vx, vy)</code></p>
 <p>Intercept of the least-squares line.</p>
-<dl><dt>Notes</dt><dd>The intercept of the least-squares line.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units. Result: units of <code>vy</code>.</dd><dt>Notes</dt><dd>The intercept of the least-squares line.</dd></dl>
 </section>
 <section class="function" id="f-LeastSquaresFit">
 <h3><code>LeastSquaresFit</code></h3>
@@ -118,7 +118,7 @@
 <h3><code>line</code></h3>
 <p class="signature"><code>line(vx, vy)</code></p>
 <p>Vector [a; b] for the least-squares line a + b*x.</p>
-<dl><dt>Notes</dt><dd>The least-squares line as <code>[intercept; slope]</code>.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units. Result: units of <code>vy</code>; units of <code>vy/vx</code>.</dd><dt>Notes</dt><dd>The least-squares line as <code>[intercept; slope]</code>.</dd></dl>
 </section>
 <section class="function" id="f-linfit">
 <h3><code>linfit</code></h3>
@@ -202,13 +202,13 @@
 <h3><code>slope</code></h3>
 <p class="signature"><code>slope(vx, vy)</code></p>
 <p>Slope of the least-squares line.</p>
-<dl><dt>Notes</dt><dd>The slope of the least-squares line.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units. Result: units of <code>vy/vx</code>.</dd><dt>Notes</dt><dd>The slope of the least-squares line.</dd></dl>
 </section>
 <section class="function" id="f-stderr">
 <h3><code>stderr</code></h3>
 <p class="signature"><code>stderr(vx, vy)</code></p>
 <p>Standard error of the linear regression.</p>
-<dl><dt>Notes</dt><dd>The standard error of the linear regression, <code>√(Σresiduals²/(n − 2))</code>.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units. Result: units of <code>vy</code>.</dd><dt>Notes</dt><dd>The standard error of the linear regression, <code>√(Σresiduals²/(n − 2))</code>.</dd></dl>
 </section>
 <footer class="manual-footer">Mathcad® is a registered trademark of PTC Inc. Equavela is an independent open-source project and is not affiliated with, endorsed by, or sponsored by PTC Inc.</footer>
 </main>

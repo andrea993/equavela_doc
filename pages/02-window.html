@@ -14,7 +14,7 @@
 <table>
 <thead><tr><th>Tab</th><th>What it holds</th></tr></thead>
 <tbody>
-<tr><td>File</td><td>New, open, save and close worksheets; new, open, convert, configure, pack and close projects; the Julia environment; extracting portable documents; importing <code>.mcdx</code>, <code>.xmcd</code> and <code>.mcd</code> worksheets; PDF export, printing and options.</td></tr>
+<tr><td>File</td><td>New, open, save and close worksheets; a new window; new, open, convert, configure, pack and close projects; the Julia environment; extracting portable documents; importing <code>.mcdx</code>, <code>.xmcd</code> and <code>.mcd</code> worksheets; PDF export, printing and options.</td></tr>
 <tr><td>Edit</td><td>Undo, redo, cut, copy, paste, selection, deletion, Find, Replace and spelling.</td></tr>
 <tr><td>Insert</td><td>Math, text, plot, table, image, Julia block, area and include regions; templates for fractions, powers, roots, derivatives, integrals and sums; page setup, page breaks and spacing.</td></tr>
 <tr><td>Math</td><td>Operators, symbols and subscripts; units, constants and labels; the function catalogue, matrix functions and programming; symbolic keywords; line breaks, result formats and the math font.</td></tr>
@@ -40,8 +40,12 @@
 <p>The <em>Operators</em>, <em>Symbols</em>, <em>Programming</em>, <em>Constants</em>, <em>Units</em> and <em>Symbolics</em> buttons of the Math tab open a panel. The chips at its top are the sections of the list; click one to scroll to it. The search field filters all panels at once, and <kbd>Enter</kbd> inserts the first match. Panels can be pinned, moved and closed; clicking an entry never takes the keyboard away from the region you are editing.</p>
 
 <h2 id="tabs">Document tabs and the message bar</h2>
-<p>Each open worksheet, project text file or image has a tab. An asterisk after the name means unsaved changes. Rest the pointer on a tab to see the full path of its file; right-click it for <em>Show in folder</em>, <em>Copy path</em> and <em>Close</em>.</p>
+<p>Each open worksheet, project text file or image has a tab. An asterisk after the name means unsaved changes. Rest the pointer on a tab to see the full path of its file; right-click it for <em>Show in folder</em>, <em>Copy path</em>, <em>Move to New Window</em> and <em>Close</em>.</p>
 <p>The message bar under the tabs shows one message at a time. Green messages confirm what you asked for and close themselves after a few seconds; blue ones are hints; amber ones say that something was done only in part; red ones report an error.</p>
+
+<h2 id="windows">Several windows</h2>
+<p><em>File › New window</em> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>) opens another Equavela window with a new worksheet, so you can keep two worksheets side by side or on two screens. Starting Equavela again does the same. To move an open worksheet, right-click its tab and choose <em>Move to New Window</em>, or drag the tab out of the tab bar: the worksheet keeps its unsaved changes, its undo history and its results.</p>
+<p>A worksheet or a project is open in one window only: opening it again brings its window to the front. The windows share the settings and the calculation engine, so long calculations of two windows wait for each other. Closing a window asks about the unsaved worksheets of that window; Equavela ends when the last window closes.</p>
 
 <h2 id="side-panel">The side panel</h2>
 <p>The side panel inspects the worksheet in front. Every row takes you to the region it names.</p>

@@ -83,6 +83,7 @@
 
 <h2 id="redefinition">Redefining a name</h2>
 <p>A name can be defined again further down. The new value applies to the regions after the new definition; the regions between the two definitions keep the earlier value. Redefining a built-in function or constant (for example defining your own <code>mean</code> or <code>e</code>) hides the built-in from that point on.</p>
+<p>To make the worksheet forget a name, define it as itself: after <code>K := K</code>, <code>K</code> has no value, as if it had never been defined. A symbolic evaluation keeps the letter <code>K</code>, <code>K =</code> is an error, and a built-in of the same name is visible again. The results above do not change, and a new definition gives <code>K</code> a value again.</p>
 
 <h2 id="global">Global definitions</h2>
 <p>A global definition <code>x ≡ e</code> is valid in the whole worksheet, also above its position. The names it uses must be globally defined themselves. A name can have only one global definition, and an ordinary definition of a globally defined name is an error. Global definitions are calculated first, from top to bottom.</p>
@@ -97,7 +98,7 @@
 <p>A function whose body is a program can use local variables, loops and conditions; see <a href="programs.html">Programs</a>.</p>
 
 <h2 id="derivatives">Numeric derivatives: the Differentiation tab</h2>
-<p>A numeric derivative (<code>d/dx</code>, <code>∂/∂x</code>, <code>f′(x)</code>, the gradient <code>∇</code>, <code>Jacob</code>) is computed exactly by <strong>automatic differentiation</strong>: the derivative is carried through your expression and functions instead of being estimated, so it is as accurate as the value itself. Where an expression does not allow it (a Julia block written for floating-point numbers, some library functions), Equavela estimates the derivative by finite differences instead.</p>
+<p>A numeric derivative (<code>d/dx</code>, <code>∂/∂x</code>, <code>f′(x)</code>, the gradient <code>∇</code>, <code>Jacob</code>) is computed exactly by <strong>automatic differentiation</strong>: the derivative is carried through your expression and functions instead of being estimated, so it is as accurate as the value itself. Where an expression does not allow it (a Julia block written for floating-point numbers, some library functions), Equavela estimates the derivative by finite differences instead. It does the same where the exact method leaves only rounding, as next to a pole that cancels.</p>
 <p>Click in a region that holds a derivative to open the contextual <strong>Differentiation</strong> tab and choose the method for that region: <em>Automatic</em> (the default) or <em>Finite differences</em>, with its <strong>Tolerance</strong> (the relative accuracy of the estimate; empty follows <code>TOL</code>). The choice applies to the derivatives written in the region, also inside a function it defines, wherever that function is used. A symbolic evaluation (<code>→</code>) always differentiates exactly and has no tab.</p>
 
 <h2 id="automatic">Automatic and manual calculation</h2>

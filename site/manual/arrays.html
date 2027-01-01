@@ -94,6 +94,7 @@
 <li><code>M⟨j⟩</code> is column <code>j</code> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>), and the row operator (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>) row <code>i</code>.</li>
 <li>A range selects several: <code>v[2..5]</code> the elements 2 to 5, <code>M⟨0..1⟩</code> the first two columns, the row operator with a range a block of rows.</li>
 <li>An index must be a whole number without unit inside the array, otherwise the region shows an error.</li>
+<li>A number has one element, itself: with the default <code>ORIGIN</code>, <code>x[0]</code> is <code>x</code> and any other index is an error. So <code>(vᵀ·v)[0]</code> works, although the product is a number.</li>
 </ul>
 <p>Assigning past the end of an array grows it, filling new elements with 0: <code>v[5] := 1</code> creates <code>v</code> with six elements if it did not exist. Assigning an element of an undefined name creates the array. A matrix of names on the left of a definition assigns every element: <code>[a; b] := [1; 2]</code>. A name with a transpose on the left defines it transposed: <code>Vᵀ := [1, 2, 3]</code> makes <code>V</code> a column, and <code>[U; S; Wᵀ] := svd(A)</code> defines <code>W</code> as the transpose of the third factor.</p>
 <p>Arrays are values: <code>B := A</code> copies <code>A</code>, and changing <code>B</code> afterwards never changes <code>A</code>.</p>
@@ -104,7 +105,7 @@
 <tbody>
 <tr><td><code>A + B</code>, <code>A − B</code></td><td>Element by element; the sizes must agree. A scalar is added to every element.</td></tr>
 <tr><td><code>s·A</code>, <code>A/s</code></td><td>Every element scaled.</td></tr>
-<tr><td><code>A·B</code></td><td>Matrix product. Two vectors of equal length give the dot product (the second vector conjugated when complex). A 1×1 product becomes a scalar.</td></tr>
+<tr><td><code>A·B</code></td><td>Matrix product. Two vectors of equal length give the dot product (the second vector conjugated when complex; two 1×1 matrices are multiplied as they are). A 1×1 product becomes a scalar.</td></tr>
 <tr><td><code>u × v</code></td><td>Cross product of two 3-element vectors.</td></tr>
 <tr><td><code>M^n</code></td><td>Matrix power of a square matrix; <code>M^-1</code> is the inverse and <code>M^0</code> the identity. A non-integer power is computed as <code>exp(p·ln M)</code>.</td></tr>
 <tr><td><code>v^n</code>, <code>u/v</code>, <code>s/v</code></td><td>Element by element for vectors and non-square arrays.</td></tr>

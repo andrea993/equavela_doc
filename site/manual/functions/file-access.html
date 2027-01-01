@@ -202,7 +202,7 @@
 <h3><code>READTEXT</code></h3>
 <p class="signature"><code>READTEXT(&quot;file&quot;, [&quot;type&quot;, [&quot;delimiter&quot;, colwidths, [&quot;rowspec&quot;, [&quot;colspec&quot;, [emptyfill, [&quot;blankrows&quot;, [options]]]]]]])</code></p>
 <p>Reads text data.</p>
-<dl><dt>Julia</dt><dd><code>CSV.File</code></dd><dt>Notes</dt><dd>Reads delimited or fixed-width text with options for the delimiter, column widths, the rows and columns to read (<code>"rowspec"</code>, <code>"colspec"</code>), the value of empty cells and how blank rows are treated. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
+<dl><dt>Julia</dt><dd><code>CSV.File</code></dd><dt>Notes</dt><dd>Reads delimited or fixed-width text with options for the delimiter, column widths, the rows and columns to read (<code>"rowspec"</code>, <code>"colspec"</code>), the value of empty cells and how blank rows are treated. The result has the columns of the longest of the rows you ask for, whatever the length of the other rows. A relative file name is relative to the worksheet's folder (<code>CWD</code>).</dd></dl>
 </section>
 <section class="function" id="f-READWAV">
 <h3><code>READWAV</code></h3>

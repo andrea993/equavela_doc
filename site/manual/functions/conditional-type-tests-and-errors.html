@@ -88,49 +88,49 @@
 <h3><code>if</code></h3>
 <p class="signature"><code>if(cond, x, y)</code></p>
 <p>Returns x if cond is true (nonzero), else y.</p>
-<dl><dt>Julia</dt><dd><code>Base.ifelse</code></dd><dt>Notes</dt><dd><code>if(c, a, b)</code> returns <code>a</code> when <code>c</code> is non-zero and <code>b</code> otherwise. Unlike Julia's <code>ifelse</code>, which evaluates both arguments, only the chosen branch is evaluated (like Julia's ternary <code>c ? a : b</code>), so the other branch may contain an expression that would fail.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.ifelse</code></dd><dt>Units</dt><dd>The values x and y may have units and keep them.</dd><dt>Notes</dt><dd><code>if(c, a, b)</code> returns <code>a</code> when <code>c</code> is non-zero and <code>b</code> otherwise. Unlike Julia's <code>ifelse</code>, which evaluates both arguments, only the chosen branch is evaluated (like Julia's ternary <code>c ? a : b</code>), so the other branch may contain an expression that would fail.</dd></dl>
 </section>
 <section class="function" id="f-IsArray">
 <h3><code>IsArray</code></h3>
 <p class="signature"><code>IsArray(x)</code></p>
 <p>1 if x is a vector or matrix.</p>
-<dl><dt>Notes</dt><dd>1 for a vector or matrix. Julia equivalent: <code>x isa AbstractArray</code>.</dd></dl>
+<dl><dt>Units</dt><dd>The value may have units.</dd><dt>Notes</dt><dd>1 for a vector or matrix. Julia equivalent: <code>x isa AbstractArray</code>.</dd></dl>
 </section>
 <section class="function" id="f-IsFunction">
 <h3><code>IsFunction</code></h3>
 <p class="signature"><code>IsFunction(x)</code></p>
 <p>1 if x is a function.</p>
-<dl><dt>Notes</dt><dd>1 when the argument is a function (a built-in, your own or a Julia function). Julia equivalent: <code>x isa Function</code>.</dd></dl>
+<dl><dt>Units</dt><dd>The value may have units.</dd><dt>Notes</dt><dd>1 when the argument is a function (a built-in, your own or a Julia function). Julia equivalent: <code>x isa Function</code>.</dd></dl>
 </section>
 <section class="function" id="f-IsNaN">
 <h3><code>IsNaN</code></h3>
 <p class="signature"><code>IsNaN(x)</code></p>
 <p>1 if x is NaN.</p>
-<dl><dt>Julia</dt><dd><code>Base.isnan</code></dd><dt>Notes</dt><dd>Element by element; 1 when the real or the imaginary part is NaN; 0 for strings and other values that are not numbers (Julia's <code>isnan</code> throws for them).</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.isnan</code></dd><dt>Units</dt><dd>The value may have units.</dd><dt>Notes</dt><dd>Element by element; 1 when the real or the imaginary part is NaN; 0 for strings and other values that are not numbers (Julia's <code>isnan</code> throws for them).</dd></dl>
 </section>
 <section class="function" id="f-IsRange">
 <h3><code>IsRange</code></h3>
 <p class="signature"><code>IsRange(x)</code></p>
 <p>1 if x is a range.</p>
-<dl><dt>Notes</dt><dd>1 when the argument is a range variable.</dd></dl>
+<dl><dt>Units</dt><dd>The value may have units.</dd><dt>Notes</dt><dd>1 when the argument is a range variable.</dd></dl>
 </section>
 <section class="function" id="f-IsScalar">
 <h3><code>IsScalar</code></h3>
 <p class="signature"><code>IsScalar(x)</code></p>
 <p>1 if x is a real or complex scalar.</p>
-<dl><dt>Notes</dt><dd>1 for a number or a quantity, real or complex; 0 for arrays, strings and functions. Julia equivalent: <code>x isa Number</code>.</dd></dl>
+<dl><dt>Units</dt><dd>The value may have units.</dd><dt>Notes</dt><dd>1 for a number or a quantity, real or complex; 0 for arrays, strings and functions. Julia equivalent: <code>x isa Number</code>.</dd></dl>
 </section>
 <section class="function" id="f-IsString">
 <h3><code>IsString</code></h3>
 <p class="signature"><code>IsString(x)</code></p>
 <p>1 if x is a string.</p>
-<dl><dt>Notes</dt><dd>1 for a string. Julia equivalent: <code>x isa AbstractString</code>.</dd></dl>
+<dl><dt>Units</dt><dd>The value may have units.</dd><dt>Notes</dt><dd>1 for a string. Julia equivalent: <code>x isa AbstractString</code>.</dd></dl>
 </section>
 <section class="function" id="f-SIUnitsOf">
 <h3><code>SIUnitsOf</code></h3>
 <p class="signature"><code>SIUnitsOf(x)</code></p>
 <p>Unit of x scaled to SI.</p>
-<dl><dt>Julia</dt><dd><code>Unitful.upreferred</code></dd><dt>Notes</dt><dd>One unit of the argument's dimension in SI base units: <code>SIUnitsOf(3 km) = 1 m</code>; 1 for a dimensionless number. Divide by it to strip the unit: <code>x/SIUnitsOf(x)</code>. Similar to <code>oneunit(upreferred(x))</code> in Unitful.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Unitful.upreferred</code></dd><dt>Units</dt><dd><code>x</code> may have units. Result: units of <code>x</code>.</dd><dt>Notes</dt><dd>One unit of the argument's dimension in SI base units: <code>SIUnitsOf(3 km) = 1 m</code>; 1 for a dimensionless number. Divide by it to strip the unit: <code>x/SIUnitsOf(x)</code>. Similar to <code>oneunit(upreferred(x))</code> in Unitful.</dd></dl>
 </section>
 <footer class="manual-footer">Mathcad® is a registered trademark of PTC Inc. Equavela is an independent open-source project and is not affiliated with, endorsed by, or sponsored by PTC Inc.</footer>
 </main>

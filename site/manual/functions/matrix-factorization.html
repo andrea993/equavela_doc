@@ -82,43 +82,43 @@
 <h3><code>cholesky</code></h3>
 <p class="signature"><code>cholesky(M)</code></p>
 <p>Legacy lowercase spelling of a test worksheet (deprecated, still works).</p>
-<dl><dt>Julia</dt><dd><code>LinearAlgebra.cholesky</code></dd><dt>Notes</dt><dd>The lower triangular <code>L</code> with <code>M = L·Lᴴ</code>, as <code>cholesky(Hermitian(M)).L</code>. Kept for older worksheets; prefer <code>Cholesky</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>LinearAlgebra.cholesky</code></dd><dt>Units</dt><dd><code>M</code> may have units. Result: units of <code>√M</code>.</dd><dt>Notes</dt><dd>The lower triangular <code>L</code> with <code>M = L·Lᴴ</code>, as <code>cholesky(Hermitian(M)).L</code>. Kept for older worksheets; prefer <code>Cholesky</code>.</dd></dl>
 </section>
 <section class="function" id="f-Cholesky">
 <h3><code>Cholesky</code></h3>
 <p class="signature"><code>Cholesky(M, [p, [u]])</code></p>
 <p>Returns nested [P; L] (pivoted, lower by default).</p>
-<dl><dt>Julia</dt><dd><code>LinearAlgebra.cholesky</code></dd><dt>Notes</dt><dd>A nested vector <code>[P; L]</code>: by default with pivoting (<code>RowMaximum</code>), so that <code>P·M·Pᵀ = L·Lᴴ</code>. <code>Cholesky(M, 0)</code> turns pivoting off (P is the identity); a non-zero third argument returns the upper factor <code>Lᴴ</code>. Extract the parts with an index: <code>Cholesky(M)[1]</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>LinearAlgebra.cholesky</code></dd><dt>Units</dt><dd><code>M</code> may have units. Result: a pure number; units of <code>√M</code>.</dd><dt>Notes</dt><dd>A nested vector <code>[P; L]</code>: by default with pivoting (<code>RowMaximum</code>), so that <code>P·M·Pᵀ = L·Lᴴ</code>. <code>Cholesky(M, 0)</code> turns pivoting off (P is the identity); a non-zero third argument returns the upper factor <code>Lᴴ</code>. Extract the parts with an index: <code>Cholesky(M)[1]</code>.</dd></dl>
 </section>
 <section class="function" id="f-LU">
 <h3><code>LU</code></h3>
 <p class="signature"><code>LU(M)</code></p>
 <p>Returns nested [P; L; U] with P*M = L*U.</p>
-<dl><dt>Julia</dt><dd><code>LinearAlgebra.lu</code></dd><dt>Notes</dt><dd>A nested vector <code>[P; L; U]</code> with <code>P·M = L·U</code> (partial pivoting). Julia returns a factorisation object with a permutation vector instead of the matrix <code>P</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>LinearAlgebra.lu</code></dd><dt>Units</dt><dd><code>M</code> may have units. Result: a pure number; a pure number; units of <code>M</code>.</dd><dt>Notes</dt><dd>A nested vector <code>[P; L; U]</code> with <code>P·M = L·U</code> (partial pivoting). Julia returns a factorisation object with a permutation vector instead of the matrix <code>P</code>.</dd></dl>
 </section>
 <section class="function" id="f-qr">
 <h3><code>qr</code></h3>
 <p class="signature"><code>qr(M)</code></p>
 <p>Legacy lowercase spelling of QR (deprecated).</p>
-<dl><dt>Julia</dt><dd><code>LinearAlgebra.qr</code></dd><dt>Notes</dt><dd>The matrix <code>augment(Q, R)</code> with the full m × m orthogonal <code>Q</code> and the m × n upper triangular <code>R</code> from Julia's Householder QR. Kept for older worksheets; prefer <code>QR</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>LinearAlgebra.qr</code></dd><dt>Units</dt><dd>M may have units. Result: Q is a pure number, R has the units of M.</dd><dt>Notes</dt><dd>The matrix <code>augment(Q, R)</code> with the full m × m orthogonal <code>Q</code> and the m × n upper triangular <code>R</code> from Julia's Householder QR. Kept for older worksheets; prefer <code>QR</code>.</dd></dl>
 </section>
 <section class="function" id="f-QR">
 <h3><code>QR</code></h3>
 <p class="signature"><code>QR(M, [p])</code></p>
 <p>Returns nested [P; Q; R] with M*P = Q*R.</p>
-<dl><dt>Julia</dt><dd><code>LinearAlgebra.qr</code></dd><dt>Notes</dt><dd>A nested vector <code>[P; Q; R]</code> with <code>M·P = Q·R</code>, columns pivoted by decreasing norm (<code>ColumnNorm</code>); <code>QR(M, 0)</code> returns <code>[Q; R]</code> with <code>M = Q·R</code>. Q is the full square factor. Signs are LAPACK's.</dd></dl>
+<dl><dt>Julia</dt><dd><code>LinearAlgebra.qr</code></dd><dt>Units</dt><dd><code>M</code> may have units. Result: a pure number (one or more); units of <code>M</code>.</dd><dt>Notes</dt><dd>A nested vector <code>[P; Q; R]</code> with <code>M·P = Q·R</code>, columns pivoted by decreasing norm (<code>ColumnNorm</code>); <code>QR(M, 0)</code> returns <code>[Q; R]</code> with <code>M = Q·R</code>. Q is the full square factor. Signs are LAPACK's.</dd></dl>
 </section>
 <section class="function" id="f-svd">
 <h3><code>svd</code></h3>
 <p class="signature"><code>svd(A)</code></p>
 <p>Returns nested [U; S; V] with A = U*diag(S)*V^T, as Julia's `svd`.</p>
-<dl><dt>Julia</dt><dd><code>LinearAlgebra.svd</code></dd><dt>Notes</dt><dd>A nested vector <code>[U; S; V]</code> with the thin factors in Julia's order, <code>A = U·diag(S)·Vᵀ</code>. Unpack it with <code>[U; S; V] := svd(A)</code>; <code>[U; S; Wᵀ] := svd(A)</code> defines <code>W</code> as Vᵀ.</dd></dl>
+<dl><dt>Julia</dt><dd><code>LinearAlgebra.svd</code></dd><dt>Units</dt><dd><code>A</code> may have units. Result: a pure number; units of <code>A</code>; a pure number.</dd><dt>Notes</dt><dd>A nested vector <code>[U; S; V]</code> with the thin factors in Julia's order, <code>A = U·diag(S)·Vᵀ</code>. Unpack it with <code>[U; S; V] := svd(A)</code>; <code>[U; S; Wᵀ] := svd(A)</code> defines <code>W</code> as Vᵀ.</dd></dl>
 </section>
 <section class="function" id="f-svds">
 <h3><code>svds</code></h3>
 <p class="signature"><code>svds(A)</code></p>
 <p>Singular values (sqrt of eigenvalues of A^H*A).</p>
-<dl><dt>Julia</dt><dd><code>LinearAlgebra.svdvals</code></dd><dt>Notes</dt><dd>The singular values in descending order, as a column.</dd></dl>
+<dl><dt>Julia</dt><dd><code>LinearAlgebra.svdvals</code></dd><dt>Units</dt><dd><code>A</code> may have units. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>The singular values in descending order, as a column.</dd></dl>
 </section>
 <footer class="manual-footer">Mathcad® is a registered trademark of PTC Inc. Equavela is an independent open-source project and is not affiliated with, endorsed by, or sponsored by PTC Inc.</footer>
 </main>

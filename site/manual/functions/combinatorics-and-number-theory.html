@@ -100,7 +100,7 @@
 <h3><code>mod</code></h3>
 <p class="signature"><code>mod(x, y)</code></p>
 <p>Remainder of x/y with the sign of x.</p>
-<dl><dt>Julia</dt><dd><code>Base.rem</code></dd><dt>Notes</dt><dd>The remainder of <code>x/y</code> with the sign of <code>x</code> (truncated division), which is Julia's <code>rem</code>, <strong>not</strong> Julia's <code>mod</code> (which takes the sign of <code>y</code>): <code>mod(−7, 3) = −1</code>. Units must agree; <code>y</code> must not be zero. Element by element.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.rem</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>y</code> has the units of <code>x</code>. Result: units of <code>x</code>.</dd><dt>Notes</dt><dd>The remainder of <code>x/y</code> with the sign of <code>x</code> (truncated division), which is Julia's <code>rem</code>, <strong>not</strong> Julia's <code>mod</code> (which takes the sign of <code>y</code>): <code>mod(−7, 3) = −1</code>. Units must agree; <code>y</code> must not be zero. Element by element.</dd></dl>
 </section>
 <section class="function" id="f-permut">
 <h3><code>permut</code></h3>

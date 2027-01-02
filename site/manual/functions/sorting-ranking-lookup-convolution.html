@@ -82,91 +82,91 @@
 <h3><code>convol</code></h3>
 <p class="signature"><code>convol(S, K, [BC], [OV])</code></p>
 <p>Convolution of an array with a kernel, 1D or 2D, with an arbitrary phase.</p>
-<dl><dt>Notes</dt><dd>The same function as <code>convolve</code>, under an older name.</dd></dl>
+<dl><dt>Units</dt><dd>As convolve.</dd><dt>Notes</dt><dd>The same function as <code>convolve</code>, under an older name.</dd></dl>
 </section>
 <section class="function" id="f-convolve">
 <h3><code>convolve</code></h3>
 <p class="signature"><code>convolve(S, K, [BC], [OV])</code></p>
 <p>Convolution of an array with a kernel, 1D or 2D, with an arbitrary phase.</p>
-<dl><dt>Notes</dt><dd>Convolution of a signal with a kernel. For two vectors the full result has <code>n + m − 1</code> elements; for matrices the result has the size of the signal. <code>BC</code> chooses the boundary (0 zero padding, the default; 1 circular; 2 reflect; 3 continue) and <code>OV</code> the initial overlap of the kernel (1 in 1-D, the centred kernel in 2-D by default). Computed directly in the time domain. The operator <code>A ∗ B</code> is the linear convolution and <code>A ⊛ B</code> the circular one.</dd></dl>
+<dl><dt>Units</dt><dd><code>S</code> and <code>K</code> may have units, each its own. Result: units of <code>S·K</code>.</dd><dt>Notes</dt><dd>Convolution of a signal with a kernel. For two vectors the full result has <code>n + m − 1</code> elements; for matrices the result has the size of the signal. <code>BC</code> chooses the boundary (0 zero padding, the default; 1 circular; 2 reflect; 3 continue) and <code>OV</code> the initial overlap of the kernel (1 in 1-D, the centred kernel in 2-D by default). Computed directly in the time domain. The operator <code>A ∗ B</code> is the linear convolution and <code>A ⊛ B</code> the circular one.</dd></dl>
 </section>
 <section class="function" id="f-crosscorr">
 <h3><code>crosscorr</code></h3>
 <p class="signature"><code>crosscorr(S, K, [BC], [OV])</code></p>
 <p>Cross-correlation of an array with a kernel, 1D or 2D: the convolution with the kernel reversed, at the same BC and OV.</p>
-<dl><dt>Notes</dt><dd>The cross-correlation: the convolution with the kernel reversed (rotated by 180° for matrices), with the same boundary and overlap options as <code>convolve</code>.</dd></dl>
+<dl><dt>Units</dt><dd><code>S</code> and <code>K</code> may have units, each its own. Result: units of <code>S·K</code>.</dd><dt>Notes</dt><dd>The cross-correlation: the convolution with the kernel reversed (rotated by 180° for matrices), with the same boundary and overlap options as <code>convolve</code>.</dd></dl>
 </section>
 <section class="function" id="f-csort">
 <h3><code>csort</code></h3>
 <p class="signature"><code>csort(A, n)</code></p>
 <p>Rearranges rows so column n ascends.</p>
-<dl><dt>Julia</dt><dd><code>Base.sortslices</code></dd><dt>Notes</dt><dd>Rows rearranged so that column <code>n</code> (counted from <code>ORIGIN</code>) ascends; stable. Julia equivalent: <code>sortslices(A, dims=1, by=r -&gt; r[n])</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.sortslices</code></dd><dt>Units</dt><dd><code>A</code> may have units. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>Rows rearranged so that column <code>n</code> (counted from <code>ORIGIN</code>) ascends; stable. Julia equivalent: <code>sortslices(A, dims=1, by=r -&gt; r[n])</code>.</dd></dl>
 </section>
 <section class="function" id="f-deconvolve">
 <h3><code>deconvolve</code></h3>
 <p class="signature"><code>deconvolve(vz, vx)</code></p>
 <p>1D deconvolution of two vectors: the first n - m + 1 elements of the circular deconvolution.</p>
-<dl><dt>Julia</dt><dd><code>FFTW.fft</code></dd><dt>Notes</dt><dd>The first <code>n − m + 1</code> elements of the circular deconvolution of <code>vz</code> (n elements) by <code>vx</code> (m elements), computed with FFTs; an exact quotient comes back as polynomial division gives it, otherwise the minimum-norm circular solution.</dd></dl>
+<dl><dt>Julia</dt><dd><code>FFTW.fft</code></dd><dt>Units</dt><dd><code>vz</code> and <code>vx</code> may have units, each its own. Result: units of <code>vz/vx</code>.</dd><dt>Notes</dt><dd>The first <code>n − m + 1</code> elements of the circular deconvolution of <code>vz</code> (n elements) by <code>vx</code> (m elements), computed with FFTs; an exact quotient comes back as polynomial division gives it, otherwise the minimum-norm circular solution.</dd></dl>
 </section>
 <section class="function" id="f-hlookup">
 <h3><code>hlookup</code></h3>
 <p class="signature"><code>hlookup(z, A, r, [modifier | f], [tol])</code></p>
 <p>Searches the first row of A, returns row r entries.</p>
-<dl><dt>Notes</dt><dd>Searches the first row of <code>A</code> and returns row <code>r</code> of the matching columns, as a column vector.</dd></dl>
+<dl><dt>Units</dt><dd>The matrix may have units, and z must have those of the first row. Result: the units of the row r.</dd><dt>Notes</dt><dd>Searches the first row of <code>A</code> and returns row <code>r</code> of the matching columns, as a column vector.</dd></dl>
 </section>
 <section class="function" id="f-lookup">
 <h3><code>lookup</code></h3>
 <p class="signature"><code>lookup(z, A, B, [modifier | f], [tol])</code></p>
 <p>Finds z in A, returns entries of B at the same positions as a column-wise vector.</p>
-<dl><dt>Notes</dt><dd>The elements of <code>B</code> at the positions where <code>A</code> matches <code>z</code> (with the modifiers and the tolerance of <code>match</code>), as a column in column-wise order. <code>A</code> and <code>B</code> must have the same size.</dd></dl>
+<dl><dt>Units</dt><dd><code>z</code> and <code>B</code> may have units, each its own; <code>A</code> has the units of <code>z</code>. Result: units of <code>B</code>.</dd><dt>Notes</dt><dd>The elements of <code>B</code> at the positions where <code>A</code> matches <code>z</code> (with the modifiers and the tolerance of <code>match</code>), as a column in column-wise order. <code>A</code> and <code>B</code> must have the same size.</dd></dl>
 </section>
 <section class="function" id="f-match">
 <h3><code>match</code></h3>
 <p class="signature"><code>match(z, A, [modifier | f], [tol])</code></p>
 <p>Indices of matching elements, nested array for matrices, column-wise.</p>
-<dl><dt>Notes</dt><dd>The indices of the elements of <code>A</code> equal to <code>z</code>, counted from <code>ORIGIN</code>. For a matrix each match is a vector <code>[row; column]</code>, scanned column by column. An optional modifier selects otherwise: <code>"eq"</code>, <code>"not"</code>, <code>"gt"</code>, <code>"lt"</code>, <code>"geq"</code>, <code>"leq"</code>, <code>"near"</code> (closest values) or <code>"range"</code> (the interval of an ascending vector that holds <code>z</code>), or a function <code>f(element, z)</code>. The optional tolerance <code>tol</code>, 0 by default, accepts the elements that differ from <code>z</code> by at most <code>tol</code>: <code>match(z, A, 0.01)</code>; it applies to the default comparison, <code>"eq"</code> and <code>"not"</code>. No match is an error (so a <code>try</code> can catch it). Julia equivalent: <code>findall</code>, whose indices start at 1.</dd></dl>
+<dl><dt>Units</dt><dd><code>z</code> may have units; <code>A</code> has the units of <code>z</code>. Result: a pure number.</dd><dt>Notes</dt><dd>The indices of the elements of <code>A</code> equal to <code>z</code>, counted from <code>ORIGIN</code>. For a matrix each match is a vector <code>[row; column]</code>, scanned column by column. An optional modifier selects otherwise: <code>"eq"</code>, <code>"not"</code>, <code>"gt"</code>, <code>"lt"</code>, <code>"geq"</code>, <code>"leq"</code>, <code>"near"</code> (closest values) or <code>"range"</code> (the interval of an ascending vector that holds <code>z</code>), or a function <code>f(element, z)</code>. The optional tolerance <code>tol</code>, 0 by default, accepts the elements that differ from <code>z</code> by at most <code>tol</code>: <code>match(z, A, 0.01)</code>; it applies to the default comparison, <code>"eq"</code> and <code>"not"</code>. No match is an error (so a <code>try</code> can catch it). Julia equivalent: <code>findall</code>, whose indices start at 1.</dd></dl>
 </section>
 <section class="function" id="f-order">
 <h3><code>order</code></h3>
 <p class="signature"><code>order(v)</code></p>
 <p>Indices (relative to ORIGIN) that sort v.</p>
-<dl><dt>Julia</dt><dd><code>Base.sortperm</code></dd><dt>Notes</dt><dd>The indices, counted from <code>ORIGIN</code>, that put <code>v</code> in ascending order; stable. Julia's <code>sortperm</code> returns 1-based indices.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.sortperm</code></dd><dt>Units</dt><dd><code>v</code> may have units. Result: a pure number.</dd><dt>Notes</dt><dd>The indices, counted from <code>ORIGIN</code>, that put <code>v</code> in ascending order; stable. Julia's <code>sortperm</code> returns 1-based indices.</dd></dl>
 </section>
 <section class="function" id="f-Rank">
 <h3><code>Rank</code></h3>
 <p class="signature"><code>Rank(v)</code></p>
 <p>Rank positions of the elements of v (ties averaged, first rank is 1).</p>
-<dl><dt>Notes</dt><dd>The rank of each element (1 for the smallest); tied elements get the mean of their ranks. Not to be confused with <code>rank</code>, the matrix rank.</dd></dl>
+<dl><dt>Units</dt><dd><code>v</code> may have units. Result: a pure number.</dd><dt>Notes</dt><dd>The rank of each element (1 for the smallest); tied elements get the mean of their ranks. Not to be confused with <code>rank</code>, the matrix rank.</dd></dl>
 </section>
 <section class="function" id="f-reverse">
 <h3><code>reverse</code></h3>
 <p class="signature"><code>reverse(A)</code></p>
 <p>Reverses vector elements or matrix rows.</p>
-<dl><dt>Julia</dt><dd><code>Base.reverse</code></dd><dt>Notes</dt><dd>Reverses a vector, or the order of the rows of a matrix (Julia's <code>reverse(A, dims=1)</code>).</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.reverse</code></dd><dt>Units</dt><dd><code>A</code> may have units. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>Reverses a vector, or the order of the rows of a matrix (Julia's <code>reverse(A, dims=1)</code>).</dd></dl>
 </section>
 <section class="function" id="f-rsort">
 <h3><code>rsort</code></h3>
 <p class="signature"><code>rsort(A, n)</code></p>
 <p>Rearranges columns so row n ascends.</p>
-<dl><dt>Julia</dt><dd><code>Base.sortslices</code></dd><dt>Notes</dt><dd>Columns rearranged so that row <code>n</code> ascends; stable.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.sortslices</code></dd><dt>Units</dt><dd><code>A</code> may have units. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>Columns rearranged so that row <code>n</code> ascends; stable.</dd></dl>
 </section>
 <section class="function" id="f-sort">
 <h3><code>sort</code></h3>
 <p class="signature"><code>sort(v)</code></p>
 <p>Vector in ascending order (heapsort; unstable; imaginary part ignored).</p>
-<dl><dt>Julia</dt><dd><code>Base.sort</code></dd><dt>Notes</dt><dd>Ascending by real part; a row or column vector keeps its orientation; a matrix is an error. The imaginary part is ignored.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.sort</code></dd><dt>Units</dt><dd><code>v</code> may have units. Result: units of <code>v</code>.</dd><dt>Notes</dt><dd>Ascending by real part; a row or column vector keeps its orientation; a matrix is an error. The imaginary part is ignored.</dd></dl>
 </section>
 <section class="function" id="f-vhlookup">
 <h3><code>vhlookup</code></h3>
 <p class="signature"><code>vhlookup(z1, z2, A, [modifier | f], [tol])</code></p>
 <p>Entry at intersection of z1 (first column) and z2 (first row).</p>
-<dl><dt>Notes</dt><dd>The element at the first row whose first entry matches <code>z1</code> and the first column whose first entry matches <code>z2</code>.</dd></dl>
+<dl><dt>Units</dt><dd>The matrix may have units, and z1 and z2 must have those of the first column and of the first row. Result: the units of the elements found.</dd><dt>Notes</dt><dd>The element at the first row whose first entry matches <code>z1</code> and the first column whose first entry matches <code>z2</code>.</dd></dl>
 </section>
 <section class="function" id="f-vlookup">
 <h3><code>vlookup</code></h3>
 <p class="signature"><code>vlookup(z, A, c, [modifier | f], [tol])</code></p>
 <p>Searches the first column of A, returns column c entries.</p>
-<dl><dt>Notes</dt><dd>Searches the first column of <code>A</code> for <code>z</code> and returns column <code>c</code> (counted from <code>ORIGIN</code>) of the matching rows.</dd></dl>
+<dl><dt>Units</dt><dd>The matrix may have units, and z must have those of the first column. Result: the units of the column c.</dd><dt>Notes</dt><dd>Searches the first column of <code>A</code> for <code>z</code> and returns column <code>c</code> (counted from <code>ORIGIN</code>) of the matching rows.</dd></dl>
 </section>
 <footer class="manual-footer">Mathcad® is a registered trademark of PTC Inc. Equavela is an independent open-source project and is not affiliated with, endorsed by, or sponsored by PTC Inc.</footer>
 </main>

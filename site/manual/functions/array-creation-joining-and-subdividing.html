@@ -82,7 +82,7 @@
 <h3><code>augment</code></h3>
 <p class="signature"><code>augment(A, B, C, …)</code></p>
 <p>Places arrays side by side, left to right.</p>
-<dl><dt>Julia</dt><dd><code>Base.hcat</code></dd><dt>Notes</dt><dd>Places arrays side by side; a scalar counts as a 1 × 1 block. All arguments need the same number of rows.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.hcat</code></dd><dt>Units</dt><dd>The arrays may have units, also different ones. Result: every element keeps its units.</dd><dt>Notes</dt><dd>Places arrays side by side; a scalar counts as a 1 × 1 block. All arguments need the same number of rows.</dd></dl>
 </section>
 <section class="function" id="f-CreateMesh">
 <h3><code>CreateMesh</code></h3>
@@ -100,7 +100,7 @@
 <h3><code>diag</code></h3>
 <p class="signature"><code>diag(v/M)</code></p>
 <p>Vector to diagonal matrix, or square matrix to its diagonal vector.</p>
-<dl><dt>Julia</dt><dd><code>LinearAlgebra.diagm</code>, <code>LinearAlgebra.diag</code></dd><dt>Notes</dt><dd>A vector gives the square diagonal matrix (<code>diagm</code>); a square matrix gives the column of its diagonal (<code>diag</code>). Julia's <code>diag</code> also accepts non-square matrices.</dd></dl>
+<dl><dt>Julia</dt><dd><code>LinearAlgebra.diagm</code>, <code>LinearAlgebra.diag</code></dd><dt>Units</dt><dd><code>v</code> may have units. Result: units of <code>v</code>.</dd><dt>Notes</dt><dd>A vector gives the square diagonal matrix (<code>diagm</code>); a square matrix gives the column of its diagonal (<code>diag</code>). Julia's <code>diag</code> also accepts non-square matrices.</dd></dl>
 </section>
 <section class="function" id="f-identity">
 <h3><code>identity</code></h3>
@@ -118,31 +118,31 @@
 <h3><code>logspace</code></h3>
 <p class="signature"><code>logspace(min, max, npts)</code></p>
 <p>npts log-spaced points from min to max (positive reals, compatible units).</p>
-<dl><dt>Julia</dt><dd><code>Base.range</code></dd><dt>Notes</dt><dd><code>npts</code> points spaced evenly on a logarithmic scale from <code>min</code> to <code>max</code>, both included; both must be positive and have the same unit, which the points keep. Julia equivalent: <code>exp10.(range(log10(a), log10(b), length=n))</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.range</code></dd><dt>Units</dt><dd><code>min</code> may have units; <code>max</code> has the units of <code>min</code>. Result: units of <code>min</code>.</dd><dt>Notes</dt><dd><code>npts</code> points spaced evenly on a logarithmic scale from <code>min</code> to <code>max</code>, both included; both must be positive and have the same unit, which the points keep. Julia equivalent: <code>exp10.(range(log10(a), log10(b), length=n))</code>.</dd></dl>
 </section>
 <section class="function" id="f-matrix">
 <h3><code>matrix</code></h3>
 <p class="signature"><code>matrix(m, n, f)</code></p>
 <p>m x n matrix, element (i, j) = f(i, j), i = 0..m-1 and j = 0..n-1.</p>
-<dl><dt>Notes</dt><dd><code>matrix(m, n, f)</code> builds an m × n matrix with element (i, j) equal to <code>f(i, j)</code>, where i and j count from 0 whatever <code>ORIGIN</code> is. Julia equivalent: <code>[f(i, j) for i in 0:m-1, j in 0:n-1]</code>.</dd></dl>
+<dl><dt>Units</dt><dd>The values of f may have units and keep them.</dd><dt>Notes</dt><dd><code>matrix(m, n, f)</code> builds an m × n matrix with element (i, j) equal to <code>f(i, j)</code>, where i and j count from 0 whatever <code>ORIGIN</code> is. Julia equivalent: <code>[f(i, j) for i in 0:m-1, j in 0:n-1]</code>.</dd></dl>
 </section>
 <section class="function" id="f-stack">
 <h3><code>stack</code></h3>
 <p class="signature"><code>stack(A, B, C, …)</code></p>
 <p>Places arrays top to bottom.</p>
-<dl><dt>Julia</dt><dd><code>Base.vcat</code></dd><dt>Notes</dt><dd>Places arrays top to bottom; a scalar counts as a 1 × 1 block. All arguments need the same number of columns. Elements may be of mixed kinds (numbers, strings, arrays).</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.vcat</code></dd><dt>Units</dt><dd>The arrays may have units, also different ones. Result: every element keeps its units.</dd><dt>Notes</dt><dd>Places arrays top to bottom; a scalar counts as a 1 × 1 block. All arguments need the same number of columns. Elements may be of mixed kinds (numbers, strings, arrays).</dd></dl>
 </section>
 <section class="function" id="f-submatrix">
 <h3><code>submatrix</code></h3>
 <p class="signature"><code>submatrix(A, ir, jr, ic, jc)</code></p>
 <p>Rows ir..jr and columns ic..jc of A.</p>
-<dl><dt>Notes</dt><dd><code>submatrix(A, ir, jr, ic, jc)</code> is Julia's <code>A[ir:jr, ic:jc]</code> with indices counted from <code>ORIGIN</code>. Reversed bounds (<code>jr &lt; ir</code>) return the rows or columns in reverse order. The result is always a matrix, also when it is 1 × 1.</dd></dl>
+<dl><dt>Units</dt><dd><code>A</code> may have units. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd><code>submatrix(A, ir, jr, ic, jc)</code> is Julia's <code>A[ir:jr, ic:jc]</code> with indices counted from <code>ORIGIN</code>. Reversed bounds (<code>jr &lt; ir</code>) return the rows or columns in reverse order. The result is always a matrix, also when it is 1 × 1.</dd></dl>
 </section>
 <section class="function" id="f-vec">
 <h3><code>vec</code></h3>
 <p class="signature"><code>vec(x, y, z) / vec(x, y) / vec(x)</code></p>
 <p>Vector from first x, second y (step y-x) to last z.</p>
-<dl><dt>Julia</dt><dd><code>Base.collect</code></dd><dt>Notes</dt><dd><code>vec(x, y, z)</code> is the column from <code>x</code> to <code>z</code> with step <code>y − x</code>, <code>vec(x, z)</code> with step 1 (−1 when <code>z &lt; x</code>), and <code>vec(i)</code> turns a range variable into a vector. Unlike Julia's <code>vec</code>, which reshapes an array into a vector, this function builds a vector from a range, as <code>collect(x:step:z)</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.collect</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>y</code> has the units of <code>x</code>; <code>z</code> has the units of <code>x</code>. Result: units of <code>x</code>.</dd><dt>Notes</dt><dd><code>vec(x, y, z)</code> is the column from <code>x</code> to <code>z</code> with step <code>y − x</code>, <code>vec(x, z)</code> with step 1 (−1 when <code>z &lt; x</code>), and <code>vec(i)</code> turns a range variable into a vector. Unlike Julia's <code>vec</code>, which reshapes an array into a vector, this function builds a vector from a range, as <code>collect(x:step:z)</code>.</dd></dl>
 </section>
 <footer class="manual-footer">Mathcad® is a registered trademark of PTC Inc. Equavela is an independent open-source project and is not affiliated with, endorsed by, or sponsored by PTC Inc.</footer>
 </main>

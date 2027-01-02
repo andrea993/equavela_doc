@@ -82,7 +82,7 @@
 <h3><code>anova</code></h3>
 <p class="signature"><code>anova(D, Y, [k | term])</code></p>
 <p>Analysis of variance of a replicated design.</p>
-<dl><dt>Notes</dt><dd>The analysis of variance of a replicated design (the columns of <code>Y</code> are the replicates): source, sum of squares, degrees of freedom, mean square, F and p.</dd></dl>
+<dl><dt>Units</dt><dd>The responses Y may have units. Result: SSE and MSE have their square, the other columns are pure numbers.</dd><dt>Notes</dt><dd>The analysis of variance of a replicated design (the columns of <code>Y</code> are the replicates): source, sum of squares, degrees of freedom, mean square, F and p.</dd></dl>
 </section>
 <section class="function" id="f-blackman">
 <h3><code>blackman</code></h3>
@@ -100,13 +100,13 @@
 <h3><code>boxplot</code></h3>
 <p class="signature"><code>boxplot(Data)</code></p>
 <p>Matrix for a box plot, per column.</p>
-<dl><dt>Notes</dt><dd>For each column of <code>Data</code>, the values that draw a box plot: minimum, quartiles, median and maximum.</dd></dl>
+<dl><dt>Units</dt><dd><code>Data</code> may have units. Result: units of <code>Data</code>.</dd><dt>Notes</dt><dd>For each column of <code>Data</code>, the values that draw a box plot: minimum, quartiles, median and maximum.</dd></dl>
 </section>
 <section class="function" id="f-boxplotgraph">
 <h3><code>boxplotgraph</code></h3>
 <p class="signature"><code>boxplotgraph(Data)</code></p>
 <p>Two-element vector for box-plot drawing in an XY plot.</p>
-<dl><dt>Notes</dt><dd>Two vectors that draw a box plot as XY traces in an ordinary plot.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units. Result: the y values keep them, the x values are pure numbers.</dd><dt>Notes</dt><dd>Two vectors that draw a box plot as XY traces in an ordinary plot.</dd></dl>
 </section>
 <section class="function" id="f-doelabel">
 <h3><code>doelabel</code></h3>
@@ -118,19 +118,19 @@
 <h3><code>effects</code></h3>
 <p class="signature"><code>effects(D, Y, [k | term])</code></p>
 <p>Effects of the factors and interactions at each level.</p>
-<dl><dt>Notes</dt><dd>The effect of each factor at each level (mean response at that level minus the grand mean). A number <code>k</code> adds the interactions up to order k; a string such as <code>"AB"</code> selects one term.</dd></dl>
+<dl><dt>Units</dt><dd>The responses Y may have units. Result: the effects keep them.</dd><dt>Notes</dt><dd>The effect of each factor at each level (mean response at that level minus the grand mean). A number <code>k</code> adds the interactions up to order k; a string such as <code>"AB"</code> selects one term.</dd></dl>
 </section>
 <section class="function" id="f-expsmooth">
 <h3><code>expsmooth</code></h3>
 <p class="signature"><code>expsmooth(v, a)</code></p>
 <p>Exponential smoothing with weight a.</p>
-<dl><dt>Notes</dt><dd>Exponential smoothing <code>sᵢ = a·vᵢ + (1 − a)·sᵢ₋₁</code>, starting at the first value; 0 ≤ a ≤ 1.</dd></dl>
+<dl><dt>Units</dt><dd><code>v</code> may have units. Result: units of <code>v</code>.</dd><dt>Notes</dt><dd>Exponential smoothing <code>sᵢ = a·vᵢ + (1 − a)·sᵢ₋₁</code>, starting at the first value; 0 ≤ a ≤ 1.</dd></dl>
 </section>
 <section class="function" id="f-filterNaN">
 <h3><code>filterNaN</code></h3>
 <p class="signature"><code>filterNaN(M)</code></p>
 <p>Removes rows containing NaN.</p>
-<dl><dt>Notes</dt><dd><code>M</code> without the rows that contain NaN. Julia equivalent: <code>M[.!any(isnan, M, dims=2)[:], :]</code>.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units and keep them.</dd><dt>Notes</dt><dd><code>M</code> without the rows that contain NaN. Julia equivalent: <code>M[.!any(isnan, M, dims=2)[:], :]</code>.</dd></dl>
 </section>
 <section class="function" id="f-foldover">
 <h3><code>foldover</code></h3>
@@ -160,13 +160,13 @@
 <h3><code>Grubbs</code></h3>
 <p class="signature"><code>Grubbs(v, a)</code></p>
 <p>Suspected outlier indices, test statistic, distance to critical value.</p>
-<dl><dt>Notes</dt><dd>Grubbs's test for outliers at significance <code>a</code>, applied repeatedly: the indices of the suspected outliers, their test statistics and their distances to the critical value.</dd></dl>
+<dl><dt>Units</dt><dd><code>v</code> may have units. Result: a pure number.</dd><dt>Notes</dt><dd>Grubbs's test for outliers at significance <code>a</code>, applied repeatedly: the indices of the suspected outliers, their test statistics and their distances to the critical value.</dd></dl>
 </section>
 <section class="function" id="f-GrubbsClassic">
 <h3><code>GrubbsClassic</code></h3>
 <p class="signature"><code>GrubbsClassic(v, a)</code></p>
 <p>Most likely single outlier.</p>
-<dl><dt>Notes</dt><dd>The classic single-outlier Grubbs test: the most likely outlier, if any.</dd></dl>
+<dl><dt>Units</dt><dd><code>v</code> may have units. Result: a pure number.</dd><dt>Notes</dt><dd>The classic single-outlier Grubbs test: the most likely outlier, if any.</dd></dl>
 </section>
 <section class="function" id="f-hamming">
 <h3><code>hamming</code></h3>
@@ -184,37 +184,37 @@
 <h3><code>hist</code></h3>
 <p class="signature"><code>hist(intvls, data)</code></p>
 <p>Histogram frequencies for the intervals.</p>
-<dl><dt>Notes</dt><dd>The number of data values in each interval; intervals include their left end, and the last one both ends. <code>intvls</code> is either a vector of ascending interval boundaries (one fewer result than boundaries) or a number of equal intervals spanning the data. Compare <code>StatsBase.fit(Histogram, data, edges)</code>.</dd></dl>
+<dl><dt>Units</dt><dd><code>data</code> may have units; <code>intvls</code> has the units of <code>data</code>. Result: a pure number.</dd><dt>Notes</dt><dd>The number of data values in each interval; intervals include their left end, and the last one both ends. <code>intvls</code> is either a vector of ascending interval boundaries (one fewer result than boundaries) or a number of equal intervals spanning the data. Compare <code>StatsBase.fit(Histogram, data, edges)</code>.</dd></dl>
 </section>
 <section class="function" id="f-histogram">
 <h3><code>histogram</code></h3>
 <p class="signature"><code>histogram(intvls, data)</code></p>
 <p>Two-column matrix: interval midpoints and frequencies.</p>
-<dl><dt>Notes</dt><dd>A two-column matrix for plotting: the midpoints of the intervals and the frequencies, with the intervals given as for <code>hist</code>.</dd></dl>
+<dl><dt>Units</dt><dd>The data and the limits of the intervals may have units. Result: the intervals keep them, the counts are pure numbers.</dd><dt>Notes</dt><dd>A two-column matrix for plotting: the midpoints of the intervals and the frequencies, with the intervals given as for <code>hist</code>.</dd></dl>
 </section>
 <section class="function" id="f-ksmooth">
 <h3><code>ksmooth</code></h3>
 <p class="signature"><code>ksmooth(vx, vy, b)</code></p>
 <p>Gaussian kernel smoothing whose kernel standard deviation is the bandwidth b.</p>
-<dl><dt>Notes</dt><dd>A normalised Gaussian kernel smoother; the standard deviation of the kernel is the bandwidth <code>b</code>, in the units of <code>vx</code>.</dd></dl>
+<dl><dt>Units</dt><dd><code>vx</code> and <code>vy</code> may have units, each its own; <code>b</code> has the units of <code>vx</code>. Result: units of <code>vy</code>.</dd><dt>Notes</dt><dd>A normalised Gaussian kernel smoother; the standard deviation of the kernel is the bandwidth <code>b</code>, in the units of <code>vx</code>.</dd></dl>
 </section>
 <section class="function" id="f-loadings">
 <h3><code>loadings</code></h3>
 <p class="signature"><code>loadings(Nipals)</code></p>
 <p>PCA loadings.</p>
-<dl><dt>Notes</dt><dd>The loading matrix of a <code>Nipals</code> result.</dd></dl>
+<dl><dt>Units</dt><dd>The result of Nipals may have units. Result: a pure number.</dd><dt>Notes</dt><dd>The loading matrix of a <code>Nipals</code> result.</dd></dl>
 </section>
 <section class="function" id="f-localmax">
 <h3><code>localmax</code></h3>
 <p class="signature"><code>localmax(M1, [w]) / localmax(x, y, M2, [w])</code></p>
 <p>Local maxima of 2D/3D data.</p>
-<dl><dt>Notes</dt><dd>The positions and values of local maxima: of a matrix of heights (<code>M1</code>), or of <code>Z</code> over the grid <code>x</code>, <code>y</code>; <code>w</code> is the half-width of the neighbourhood examined.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units. Result: each column keeps the units of its data.</dd><dt>Notes</dt><dd>The positions and values of local maxima: of a matrix of heights (<code>M1</code>), or of <code>Z</code> over the grid <code>x</code>, <code>y</code>; <code>w</code> is the half-width of the neighbourhood examined.</dd></dl>
 </section>
 <section class="function" id="f-localmin">
 <h3><code>localmin</code></h3>
 <p class="signature"><code>localmin(M1, [w]) / localmin(x, y, M2, [w])</code></p>
 <p>Local minima of 2D/3D data.</p>
-<dl><dt>Notes</dt><dd>As <code>localmax</code>, for minima.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units. Result: each column keeps the units of its data.</dd><dt>Notes</dt><dd>As <code>localmax</code>, for minima.</dd></dl>
 </section>
 <section class="function" id="f-LogNormal">
 <h3><code>LogNormal</code></h3>
@@ -226,43 +226,43 @@
 <h3><code>markNaN</code></h3>
 <p class="signature"><code>markNaN(M, vindex)</code></p>
 <p>Sets the indexed elements to NaN.</p>
-<dl><dt>Notes</dt><dd>A copy of <code>M</code> with the indexed elements set to NaN.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units and keep them.</dd><dt>Notes</dt><dd>A copy of <code>M</code> with the indexed elements set to NaN.</dd></dl>
 </section>
 <section class="function" id="f-matchNaN">
 <h3><code>matchNaN</code></h3>
 <p class="signature"><code>matchNaN(M)</code></p>
 <p>Indices of NaN entries.</p>
-<dl><dt>Notes</dt><dd>The indices of the NaN elements.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units. Result: indices, pure numbers.</dd><dt>Notes</dt><dd>The indices of the NaN elements.</dd></dl>
 </section>
 <section class="function" id="f-medsmooth">
 <h3><code>medsmooth</code></h3>
 <p class="signature"><code>medsmooth(v, [n], [m])</code></p>
 <p>Median smoothing, window n.</p>
-<dl><dt>Notes</dt><dd>A centred running median with an odd window <code>n</code> (3 by default); at the ends of a vector the window shrinks. For a matrix, <code>n</code> × <code>m</code> windows.</dd></dl>
+<dl><dt>Units</dt><dd><code>v</code> may have units. Result: units of <code>v</code>.</dd><dt>Notes</dt><dd>A centred running median with an odd window <code>n</code> (3 by default); at the ends of a vector the window shrinks. For a matrix, <code>n</code> × <code>m</code> windows.</dd></dl>
 </section>
 <section class="function" id="f-montecarlo">
 <h3><code>montecarlo</code></h3>
 <p class="signature"><code>montecarlo(F, n, Rvals, [Limits], [dist])</code></p>
 <p>n Monte Carlo samples of F at random arguments.</p>
-<dl><dt>Notes</dt><dd><code>n</code> samples of the function <code>F</code> at random arguments. <code>Rvals</code> has a row per argument of F: its name, mean and standard deviation; each argument is <code>mean + σ·r</code> with r drawn from <code>dist</code> (<code>Normal</code> by default, or a function of your own). <code>Limits</code> (lower and upper, NaN for none) truncates a variable: a value outside is drawn again.</dd></dl>
+<dl><dt>Units</dt><dd>The means, the standard deviations and the limits may have units. Result: each variable and the output keep theirs.</dd><dt>Notes</dt><dd><code>n</code> samples of the function <code>F</code> at random arguments. <code>Rvals</code> has a row per argument of F: its name, mean and standard deviation; each argument is <code>mean + σ·r</code> with r drawn from <code>dist</code> (<code>Normal</code> by default, or a function of your own). <code>Limits</code> (lower and upper, NaN for none) truncates a variable: a value outside is drawn again.</dd></dl>
 </section>
 <section class="function" id="f-movavg">
 <h3><code>movavg</code></h3>
 <p class="signature"><code>movavg(v, n)</code></p>
 <p>Moving average, window n.</p>
-<dl><dt>Notes</dt><dd>The trailing moving average over <code>n</code> values; the first values average over the elements available so far.</dd></dl>
+<dl><dt>Units</dt><dd><code>v</code> may have units. Result: units of <code>v</code>.</dd><dt>Notes</dt><dd>The trailing moving average over <code>n</code> values; the first values average over the elements available so far.</dd></dl>
 </section>
 <section class="function" id="f-Nipals">
 <h3><code>Nipals</code></h3>
 <p class="signature"><code>Nipals(DATA, NumPC, maxiter, &quot;scale/noscale&quot;, Acc)</code></p>
 <p>Principal component analysis by NIPALS.</p>
-<dl><dt>Notes</dt><dd>Principal component analysis of the columns of <code>DATA</code> by the NIPALS algorithm, extracting <code>NumPC</code> components with at most <code>maxiter</code> iterations each, on scaled or unscaled data. The result feeds <code>scores</code>, <code>loadings</code>, <code>PCAeigenvals</code>, <code>PCAvariance</code> and <code>Nipals2</code>. Components agree with an eigen-decomposition up to sign.</dd></dl>
+<dl><dt>Units</dt><dd>DATA may have units: with &quot;scale&quot; each column has its own, with &quot;noscale&quot; all have the same. Result: pure numbers with &quot;scale&quot;, otherwise scores with the units of the data and eigenvalues with their square.</dd><dt>Notes</dt><dd>Principal component analysis of the columns of <code>DATA</code> by the NIPALS algorithm, extracting <code>NumPC</code> components with at most <code>maxiter</code> iterations each, on scaled or unscaled data. The result feeds <code>scores</code>, <code>loadings</code>, <code>PCAeigenvals</code>, <code>PCAvariance</code> and <code>Nipals2</code>. Components agree with an eigen-decomposition up to sign.</dd></dl>
 </section>
 <section class="function" id="f-Nipals2">
 <h3><code>Nipals2</code></h3>
 <p class="signature"><code>Nipals2(Nipals, numAddPC)</code></p>
 <p>Additional principal components.</p>
-<dl><dt>Notes</dt><dd>Extends a <code>Nipals</code> result with more components.</dd></dl>
+<dl><dt>Units</dt><dd>The result of Nipals may have units and keeps them.</dd><dt>Notes</dt><dd>Extends a <code>Nipals</code> result with more components.</dd></dl>
 </section>
 <section class="function" id="f-Normal">
 <h3><code>Normal</code></h3>
@@ -274,19 +274,19 @@
 <h3><code>pareto</code></h3>
 <p class="signature"><code>pareto(Data)</code></p>
 <p>Matrix for a Pareto plot.</p>
-<dl><dt>Notes</dt><dd>From a two-column matrix of names and positive values: the rows sorted by decreasing value, with a third column holding the cumulative percentage, for a Pareto chart.</dd></dl>
+<dl><dt>Units</dt><dd>The values may have units. Result: the values keep them, the labels and the percentages are pure numbers.</dd><dt>Notes</dt><dd>From a two-column matrix of names and positive values: the rows sorted by decreasing value, with a third column holding the cumulative percentage, for a Pareto chart.</dd></dl>
 </section>
 <section class="function" id="f-PCAeigenvals">
 <h3><code>PCAeigenvals</code></h3>
 <p class="signature"><code>PCAeigenvals(Nipals)</code></p>
 <p>PCA eigenvalues.</p>
-<dl><dt>Notes</dt><dd>The eigenvalues of the principal components of a <code>Nipals</code> result.</dd></dl>
+<dl><dt>Units</dt><dd>The result of Nipals may have units. Result: the square of the units of the data.</dd><dt>Notes</dt><dd>The eigenvalues of the principal components of a <code>Nipals</code> result.</dd></dl>
 </section>
 <section class="function" id="f-PCAvariance">
 <h3><code>PCAvariance</code></h3>
 <p class="signature"><code>PCAvariance(Nipals)</code></p>
 <p>Accumulated percentage of explained variance.</p>
-<dl><dt>Notes</dt><dd>The cumulative percentage of variance explained by the principal components.</dd></dl>
+<dl><dt>Units</dt><dd>The result of Nipals may have units. Result: a pure number.</dd><dt>Notes</dt><dd>The cumulative percentage of variance explained by the principal components.</dd></dl>
 </section>
 <section class="function" id="f-plackettburman">
 <h3><code>plackettburman</code></h3>
@@ -298,13 +298,13 @@
 <h3><code>qqplot</code></h3>
 <p class="signature"><code>qqplot(v1, [v2 OR &quot;distribution&quot;])</code></p>
 <p>Two-column Q-Q plot data.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.quantile</code></dd><dt>Notes</dt><dd>The two columns of a quantile–quantile plot: the sorted data against the matching quantiles of a second data set or of a named distribution (the normal distribution by default).</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.quantile</code></dd><dt>Units</dt><dd>The data may have units, except with &quot;weibull&quot;. Result: each column has the units of its data, and the quantiles of a distribution are pure numbers.</dd><dt>Notes</dt><dd>The two columns of a quantile–quantile plot: the sorted data against the matching quantiles of a second data set or of a named distribution (the normal distribution by default).</dd></dl>
 </section>
 <section class="function" id="f-quickscreen">
 <h3><code>quickscreen</code></h3>
 <p class="signature"><code>quickscreen(D, Y, [k | term])</code></p>
 <p>Mean response at the - and + level of each term.</p>
-<dl><dt>Notes</dt><dd>For a −1/+1 design: the mean response at the low and the high level of each term and their difference.</dd></dl>
+<dl><dt>Units</dt><dd>The responses Y may have units. Result: the averages keep them.</dd><dt>Notes</dt><dd>For a −1/+1 design: the mean response at the low and the high level of each term and their difference.</dd></dl>
 </section>
 <section class="function" id="f-randomize">
 <h3><code>randomize</code></h3>
@@ -316,13 +316,13 @@
 <h3><code>scores</code></h3>
 <p class="signature"><code>scores(Nipals)</code></p>
 <p>PCA scores.</p>
-<dl><dt>Notes</dt><dd>The score matrix of a <code>Nipals</code> result.</dd></dl>
+<dl><dt>Units</dt><dd>The result of Nipals may have units and keeps them.</dd><dt>Notes</dt><dd>The score matrix of a <code>Nipals</code> result.</dd></dl>
 </section>
 <section class="function" id="f-supsmooth">
 <h3><code>supsmooth</code></h3>
 <p class="signature"><code>supsmooth(vx, vy)</code></p>
 <p>Adaptive nearest-neighbor least-squares smoothing.</p>
-<dl><dt>Notes</dt><dd>Friedman's super smoother: running-line smoothers with spans of 5, 20 and 50 % of the data, choosing the span point by point by cross-validation.</dd></dl>
+<dl><dt>Units</dt><dd><code>vx</code> and <code>vy</code> may have units, each its own. Result: units of <code>vy</code>.</dd><dt>Notes</dt><dd>Friedman's super smoother: running-line smoothers with spans of 5, 20 and 50 % of the data, choosing the span point by point by cross-validation.</dd></dl>
 </section>
 <section class="function" id="f-taguchi">
 <h3><code>taguchi</code></h3>
@@ -334,7 +334,7 @@
 <h3><code>ThreeSigma</code></h3>
 <p class="signature"><code>ThreeSigma(v)</code></p>
 <p>Indices of points with test statistic &gt; 3.</p>
-<dl><dt>Notes</dt><dd>The indices of the points more than three standard deviations from the mean.</dd></dl>
+<dl><dt>Units</dt><dd><code>v</code> may have units. Result: a pure number.</dd><dt>Notes</dt><dd>The indices of the points more than three standard deviations from the mean.</dd></dl>
 </section>
 <section class="function" id="f-triangular">
 <h3><code>triangular</code></h3>
@@ -346,7 +346,7 @@
 <h3><code>trim</code></h3>
 <p class="signature"><code>trim(v, vindex)</code></p>
 <p>Removes entries specified by vindex.</p>
-<dl><dt>Notes</dt><dd>The vector or matrix without the elements (or rows) at the indices <code>vindex</code>, counted from <code>ORIGIN</code>. Julia equivalent: <code>deleteat!</code> on a copy.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units and keep them.</dd><dt>Notes</dt><dd>The vector or matrix without the elements (or rows) at the indices <code>vindex</code>, counted from <code>ORIGIN</code>. Julia equivalent: <code>deleteat!</code> on a copy.</dd></dl>
 </section>
 <section class="function" id="f-Uniform">
 <h3><code>Uniform</code></h3>
@@ -358,7 +358,7 @@
 <h3><code>VSmooth</code></h3>
 <p class="signature"><code>VSmooth(v, w)</code></p>
 <p>Repeated median smoothing.</p>
-<dl><dt>Notes</dt><dd>A repeated running median: for each window width of <code>w</code>, the median smoother is applied until the result stops changing (within <code>TOL</code>).</dd></dl>
+<dl><dt>Units</dt><dd><code>v</code> may have units. Result: units of <code>v</code>.</dd><dt>Notes</dt><dd>A repeated running median: for each window width of <code>w</code>, the median smoother is applied until the result stops changing (within <code>TOL</code>).</dd></dl>
 </section>
 <section class="function" id="f-Weibull">
 <h3><code>Weibull</code></h3>

@@ -106,7 +106,7 @@
 <h3><code>polyroots</code></h3>
 <p class="signature"><code>polyroots(v)</code></p>
 <p>Roots of the polynomial with coefficients v (constant term first, 2 &lt;= length &lt;= 99).</p>
-<dl><dt>Julia</dt><dd><code>LinearAlgebra.eigvals</code></dd><dt>Notes</dt><dd>All roots of the polynomial with the coefficients <code>v</code>, constant term first (2 to 99 coefficients, the last non-zero), as the eigenvalues of the companion matrix. Real roots come back as real numbers. Equivalent to <code>Polynomials.roots(Polynomial(v))</code> in Julia.</dd></dl>
+<dl><dt>Julia</dt><dd><code>LinearAlgebra.eigvals</code></dd><dt>Units</dt><dd>The coefficients may have units, those of v[k] divided by those of v[k+1] being the same for every k. Result: that quotient.</dd><dt>Notes</dt><dd>All roots of the polynomial with the coefficients <code>v</code>, constant term first (2 to 99 coefficients, the last non-zero), as the eigenvalues of the companion matrix. Real roots come back as real numbers. Equivalent to <code>Polynomials.roots(Polynomial(v))</code> in Julia.</dd></dl>
 </section>
 <section class="function" id="f-root">
 <h3><code>root</code></h3>

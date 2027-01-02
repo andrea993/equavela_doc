@@ -88,43 +88,43 @@
 <h3><code>corr</code></h3>
 <p class="signature"><code>corr(A, B)</code></p>
 <p>Pearson correlation coefficient.</p>
-<dl><dt>Julia</dt><dd><code>Statistics.cor</code></dd><dt>Units</dt><dd>The data may have units. Result: a pure number.</dd><dt>Notes</dt><dd>Pearson's correlation coefficient <code>cvar(A, B)/(stdev(A)·stdev(B))</code>; the same value as Julia's <code>cor</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Statistics.cor</code></dd><dt>Units</dt><dd><code>A</code> and <code>B</code> may have units, each its own. Result: a pure number.</dd><dt>Notes</dt><dd>Pearson's correlation coefficient <code>cvar(A, B)/(stdev(A)·stdev(B))</code>; the same value as Julia's <code>cor</code>.</dd></dl>
 </section>
 <section class="function" id="f-covar">
 <h3><code>covar</code></h3>
 <p class="signature"><code>covar(vx, vy)</code></p>
 <p>Covariance of two vectors (page covariance.html).</p>
-<dl><dt>Julia</dt><dd><code>Statistics.cov</code></dd><dt>Notes</dt><dd>The same formula as <code>cvar</code>, for two vectors.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Statistics.cov</code></dd><dt>Units</dt><dd><code>vx</code> and <code>vy</code> may have units, each its own. Result: units of <code>vx·vy</code>.</dd><dt>Notes</dt><dd>The same formula as <code>cvar</code>, for two vectors.</dd></dl>
 </section>
 <section class="function" id="f-cvar">
 <h3><code>cvar</code></h3>
 <p class="signature"><code>cvar(A, B)</code></p>
 <p>Covariance of A and B (divides by m*n; conjugates).</p>
-<dl><dt>Julia</dt><dd><code>Statistics.cov</code></dd><dt>Notes</dt><dd><code>Σ(aᵢ − ā)·conj(bᵢ − b̄)/N</code>: the population covariance, dividing by N, over all elements of two arrays of equal size. Julia's <code>cov</code> divides by N − 1 unless <code>corrected=false</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Statistics.cov</code></dd><dt>Units</dt><dd><code>A</code> and <code>B</code> may have units, each its own. Result: units of <code>A·B</code>.</dd><dt>Notes</dt><dd><code>Σ(aᵢ − ā)·conj(bᵢ − b̄)/N</code>: the population covariance, dividing by N, over all elements of two arrays of equal size. Julia's <code>cov</code> divides by N − 1 unless <code>corrected=false</code>.</dd></dl>
 </section>
 <section class="function" id="f-Ftest">
 <h3><code>Ftest</code></h3>
 <p class="signature"><code>Ftest(v1, v2)</code></p>
 <p>F-test statistic and probability for equal variance.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.FDist</code></dd><dt>Notes</dt><dd>The vector <code>[F; p]</code>: the ratio of the two sample variances and the two-sided probability from the F distribution with (n₁ − 1, n₂ − 1) degrees of freedom.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.FDist</code></dd><dt>Units</dt><dd><code>v1</code> may have units; <code>v2</code> has the units of <code>v1</code>. Result: a pure number.</dd><dt>Notes</dt><dd>The vector <code>[F; p]</code>: the ratio of the two sample variances and the two-sided probability from the F distribution with (n₁ − 1, n₂ − 1) degrees of freedom.</dd></dl>
 </section>
 <section class="function" id="f-gmean">
 <h3><code>gmean</code></h3>
 <p class="signature"><code>gmean(A, B, C, …)</code></p>
 <p>Geometric mean (positive reals).</p>
-<dl><dt>Notes</dt><dd>The geometric mean of positive numbers without units, <code>(∏xᵢ)^(1/n)</code>, computed through logarithms when the product would overflow.</dd></dl>
+<dl><dt>Units</dt><dd><code>A, …</code> may have units, the same for all. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>The geometric mean of positive numbers, <code>(∏xᵢ)^(1/n)</code>, computed through logarithms when the product would overflow.</dd></dl>
 </section>
 <section class="function" id="f-hmean">
 <h3><code>hmean</code></h3>
 <p class="signature"><code>hmean(A, B, C, …)</code></p>
 <p>Harmonic mean (positive reals).</p>
-<dl><dt>Notes</dt><dd>The harmonic mean <code>n/Σ(1/xᵢ)</code> of positive numbers; units are kept.</dd></dl>
+<dl><dt>Units</dt><dd><code>A, …</code> may have units, the same for all. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>The harmonic mean <code>n/Σ(1/xᵢ)</code> of positive numbers; units are kept.</dd></dl>
 </section>
 <section class="function" id="f-kendltau">
 <h3><code>kendltau</code></h3>
 <p class="signature"><code>kendltau(v1, v2)</code></p>
 <p>Kendall's tau-b, the z-score of the normal approximation with the tie correction of its variance, and the two-sided probability, as SciPy.</p>
-<dl><dt>Notes</dt><dd>Kendall's τ<sub>b</sub>, its z-score from the normal approximation with the tie correction of the variance, and the two-sided probability, as SciPy's <code>kendalltau</code>.</dd></dl>
+<dl><dt>Units</dt><dd><code>v1</code> and <code>v2</code> may have units, each its own. Result: a pure number.</dd><dt>Notes</dt><dd>Kendall's τ<sub>b</sub>, its z-score from the normal approximation with the tie correction of the variance, and the two-sided probability, as SciPy's <code>kendalltau</code>.</dd></dl>
 </section>
 <section class="function" id="f-kendltau2">
 <h3><code>kendltau2</code></h3>
@@ -136,67 +136,67 @@
 <h3><code>kurt</code></h3>
 <p class="signature"><code>kurt(A, B, C, …)</code></p>
 <p>Kurtosis.</p>
-<dl><dt>Notes</dt><dd>The excess sample kurtosis with the small-sample correction used by spreadsheets. <code>StatsBase.kurtosis</code> returns the unadjusted excess kurtosis.</dd></dl>
+<dl><dt>Units</dt><dd><code>A, …</code> may have units, the same for all. Result: a pure number.</dd><dt>Notes</dt><dd>The excess sample kurtosis with the small-sample correction used by spreadsheets. <code>StatsBase.kurtosis</code> returns the unadjusted excess kurtosis.</dd></dl>
 </section>
 <section class="function" id="f-mean">
 <h3><code>mean</code></h3>
 <p class="signature"><code>mean(A, B, C, …)</code></p>
 <p>Arithmetic mean over all elements of the arguments.</p>
-<dl><dt>Julia</dt><dd><code>Statistics.mean</code></dd><dt>Notes</dt><dd>The arithmetic mean over every element of every argument, scalars and arrays together (Julia's <code>mean</code> takes one collection). Units are kept and must agree.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Statistics.mean</code></dd><dt>Units</dt><dd><code>A, …</code> may have units, the same for all. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>The arithmetic mean over every element of every argument, scalars and arrays together (Julia's <code>mean</code> takes one collection). Units are kept and must agree.</dd></dl>
 </section>
 <section class="function" id="f-median">
 <h3><code>median</code></h3>
 <p class="signature"><code>median(A, B, C, …)</code></p>
 <p>Median (real values).</p>
-<dl><dt>Julia</dt><dd><code>Statistics.median</code></dd><dt>Notes</dt><dd>Over every element of every argument; real values only; the mean of the two middle values for an even count.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Statistics.median</code></dd><dt>Units</dt><dd><code>A, …</code> may have units, the same for all. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>Over every element of every argument; real values only; the mean of the two middle values for an even count.</dd></dl>
 </section>
 <section class="function" id="f-mode">
 <h3><code>mode</code></h3>
 <p class="signature"><code>mode(A, B, C, …)</code></p>
 <p>Most frequent value.</p>
-<dl><dt>Notes</dt><dd>The most frequent value; when several values are equally frequent, the smallest. Real values only.</dd></dl>
+<dl><dt>Units</dt><dd><code>A, …</code> may have units, the same for all. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>The most frequent value; when several values are equally frequent, the smallest. Real values only.</dd></dl>
 </section>
 <section class="function" id="f-percentile">
 <h3><code>percentile</code></h3>
 <p class="signature"><code>percentile(v, p)</code></p>
 <p>Value below which fraction p (0..1) of v lies.</p>
-<dl><dt>Julia</dt><dd><code>Statistics.quantile</code></dd><dt>Notes</dt><dd>The value below which the fraction <code>p</code> (0 to 1) of the data lies, interpolating linearly between order statistics at position <code>p·(n − 1)</code>. This matches Julia's default <code>quantile(v, p)</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Statistics.quantile</code></dd><dt>Units</dt><dd><code>v</code> may have units; <code>p</code> has no units. Result: units of <code>v</code>.</dd><dt>Notes</dt><dd>The value below which the fraction <code>p</code> (0 to 1) of the data lies, interpolating linearly between order statistics at position <code>p·(n − 1)</code>. This matches Julia's default <code>quantile(v, p)</code>.</dd></dl>
 </section>
 <section class="function" id="f-skew">
 <h3><code>skew</code></h3>
 <p class="signature"><code>skew(A, B, C, …)</code></p>
 <p>Skewness.</p>
-<dl><dt>Notes</dt><dd>The sample skewness <code>n/((n−1)(n−2))·Σz³</code> with z standardised by the sample standard deviation (the adjusted Fisher–Pearson coefficient, as spreadsheets compute it). Julia's <code>StatsBase.skewness</code> returns the unadjusted value.</dd></dl>
+<dl><dt>Units</dt><dd><code>A, …</code> may have units, the same for all. Result: a pure number.</dd><dt>Notes</dt><dd>The sample skewness <code>n/((n−1)(n−2))·Σz³</code> with z standardised by the sample standard deviation (the adjusted Fisher–Pearson coefficient, as spreadsheets compute it). Julia's <code>StatsBase.skewness</code> returns the unadjusted value.</dd></dl>
 </section>
 <section class="function" id="f-Spear">
 <h3><code>Spear</code></h3>
 <p class="signature"><code>Spear(v1, v2)</code></p>
 <p>Spearman rank correlation, returns 5-element vector.</p>
-<dl><dt>Notes</dt><dd>Spearman's rank correlation as a vector of five values: the sum of squared rank differences D, its normal score and two-sided probability, ρ, and the probability of ρ from Student's t distribution. Ties get average ranks.</dd></dl>
+<dl><dt>Units</dt><dd><code>v1</code> and <code>v2</code> may have units, each its own. Result: a pure number.</dd><dt>Notes</dt><dd>Spearman's rank correlation as a vector of five values: the sum of squared rank differences D, its normal score and two-sided probability, ρ, and the probability of ρ from Student's t distribution. Ties get average ranks.</dd></dl>
 </section>
 <section class="function" id="f-stdev">
 <h3><code>stdev</code></h3>
 <p class="signature"><code>stdev(A, B, C, …)</code></p>
 <p>Population standard deviation.</p>
-<dl><dt>Julia</dt><dd><code>Statistics.std</code></dd><dt>Notes</dt><dd>The <strong>population</strong> standard deviation (divides by N), Julia's <code>std(x, corrected=false)</code>. Julia's default <code>std</code> corresponds to <code>Stdev</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Statistics.std</code></dd><dt>Units</dt><dd><code>A, …</code> may have units, the same for all. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>The <strong>population</strong> standard deviation (divides by N), Julia's <code>std(x, corrected=false)</code>. Julia's default <code>std</code> corresponds to <code>Stdev</code>.</dd></dl>
 </section>
 <section class="function" id="f-Stdev">
 <h3><code>Stdev</code></h3>
 <p class="signature"><code>Stdev(A, B, C, …)</code></p>
 <p>Sample standard deviation.</p>
-<dl><dt>Julia</dt><dd><code>Statistics.std</code></dd><dt>Notes</dt><dd>The sample standard deviation (divides by N − 1), Julia's default <code>std</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Statistics.std</code></dd><dt>Units</dt><dd><code>A, …</code> may have units, the same for all. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>The sample standard deviation (divides by N − 1), Julia's default <code>std</code>.</dd></dl>
 </section>
 <section class="function" id="f-var">
 <h3><code>var</code></h3>
 <p class="signature"><code>var(A, B, C, …)</code></p>
 <p>Population variance (divides by N).</p>
-<dl><dt>Julia</dt><dd><code>Statistics.var</code></dd><dt>Notes</dt><dd>The <strong>population</strong> variance, dividing by N, which is Julia's <code>var(x, corrected=false)</code>; Julia's default <code>var</code> divides by N − 1 (that is <code>Var</code> here). Complex values use <code>|x − mean|²</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Statistics.var</code></dd><dt>Units</dt><dd><code>A, …</code> may have units, the same for all. Result: units of <code>A^2</code>.</dd><dt>Notes</dt><dd>The <strong>population</strong> variance, dividing by N, which is Julia's <code>var(x, corrected=false)</code>; Julia's default <code>var</code> divides by N − 1 (that is <code>Var</code> here). Complex values use <code>|x − mean|²</code>.</dd></dl>
 </section>
 <section class="function" id="f-Var">
 <h3><code>Var</code></h3>
 <p class="signature"><code>Var(A, B, C, …)</code></p>
 <p>Sample variance.</p>
-<dl><dt>Julia</dt><dd><code>Statistics.var</code></dd><dt>Notes</dt><dd>The sample variance, dividing by N − 1: Julia's default <code>var</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Statistics.var</code></dd><dt>Units</dt><dd><code>A, …</code> may have units, the same for all. Result: units of <code>A^2</code>.</dd><dt>Notes</dt><dd>The sample variance, dividing by N − 1: Julia's default <code>var</code>.</dd></dl>
 </section>
 <footer class="manual-footer">Mathcad® is a registered trademark of PTC Inc. Equavela is an independent open-source project and is not affiliated with, endorsed by, or sponsored by PTC Inc.</footer>
 </main>

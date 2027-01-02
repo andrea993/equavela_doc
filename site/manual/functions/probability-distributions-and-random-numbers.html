@@ -100,7 +100,7 @@
 <h3><code>dcauchy</code></h3>
 <p class="signature"><code>dcauchy(x, l, s)</code></p>
 <p>Probability density, Cauchy distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Cauchy</code>, <code>Distributions.pdf</code></dd><dt>Notes</dt><dd><code>pdf(Cauchy(l, s), x)</code>. Location <code>l</code>, scale <code>s</code> &gt; 0. All arguments are dimensionless real numbers; <code>x</code> may be an array (element by element).</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Cauchy</code>, <code>Distributions.pdf</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>l</code> has the units of <code>x</code>; <code>s</code> has the units of <code>x</code>. Result: units of <code>1/x</code>.</dd><dt>Notes</dt><dd><code>pdf(Cauchy(l, s), x)</code>. Location <code>l</code>, scale <code>s</code> &gt; 0. The arguments are real numbers; <code>x</code> may be an array (element by element).</dd></dl>
 </section>
 <section class="function" id="f-dchisq">
 <h3><code>dchisq</code></h3>
@@ -112,7 +112,7 @@
 <h3><code>dexp</code></h3>
 <p class="signature"><code>dexp(x, r)</code></p>
 <p>Probability density, exponential distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Exponential</code>, <code>Distributions.pdf</code></dd><dt>Notes</dt><dd><code>pdf(Exponential(1/r), x)</code>. The parameter is the <strong>rate</strong> <code>r</code>, density <code>r·e^(−r·x)</code>. Julia's <code>Exponential(θ)</code> takes the scale θ = 1/r. All arguments are dimensionless real numbers; <code>x</code> may be an array (element by element).</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Exponential</code>, <code>Distributions.pdf</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>r</code> has the units of <code>1/x</code>. Result: units of <code>1/x</code>.</dd><dt>Notes</dt><dd><code>pdf(Exponential(1/r), x)</code>. The parameter is the <strong>rate</strong> <code>r</code>, density <code>r·e^(−r·x)</code>. Julia's <code>Exponential(θ)</code> takes the scale θ = 1/r. The arguments are real numbers; <code>x</code> may be an array (element by element).</dd></dl>
 </section>
 <section class="function" id="f-dF">
 <h3><code>dF</code></h3>
@@ -148,7 +148,7 @@
 <h3><code>dlogis</code></h3>
 <p class="signature"><code>dlogis(x, l, s)</code></p>
 <p>Probability density, logistic distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Logistic</code>, <code>Distributions.pdf</code></dd><dt>Notes</dt><dd><code>pdf(Logistic(l, s), x)</code>. Location <code>l</code>, scale <code>s</code> &gt; 0. All arguments are dimensionless real numbers; <code>x</code> may be an array (element by element).</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Logistic</code>, <code>Distributions.pdf</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>l</code> has the units of <code>x</code>; <code>s</code> has the units of <code>x</code>. Result: units of <code>1/x</code>.</dd><dt>Notes</dt><dd><code>pdf(Logistic(l, s), x)</code>. Location <code>l</code>, scale <code>s</code> &gt; 0. The arguments are real numbers; <code>x</code> may be an array (element by element).</dd></dl>
 </section>
 <section class="function" id="f-dnbinom">
 <h3><code>dnbinom</code></h3>
@@ -160,7 +160,7 @@
 <h3><code>dnorm</code></h3>
 <p class="signature"><code>dnorm(x, μ, σ)</code></p>
 <p>Probability density, normal distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Normal</code>, <code>Distributions.pdf</code></dd><dt>Notes</dt><dd><code>pdf(Normal(μ, σ), x)</code>. Mean <code>μ</code>, standard deviation <code>σ</code> &gt; 0. All arguments are dimensionless real numbers; <code>x</code> may be an array (element by element).</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Normal</code>, <code>Distributions.pdf</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>μ</code> has the units of <code>x</code>; <code>σ</code> has the units of <code>x</code>. Result: units of <code>1/x</code>.</dd><dt>Notes</dt><dd><code>pdf(Normal(μ, σ), x)</code>. Mean <code>μ</code>, standard deviation <code>σ</code> &gt; 0. The arguments are real numbers; <code>x</code> may be an array (element by element).</dd></dl>
 </section>
 <section class="function" id="f-dpois">
 <h3><code>dpois</code></h3>
@@ -178,7 +178,7 @@
 <h3><code>dunif</code></h3>
 <p class="signature"><code>dunif(x, a, b)</code></p>
 <p>Probability density, uniform distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Uniform</code>, <code>Distributions.pdf</code></dd><dt>Notes</dt><dd><code>pdf(Uniform(a, b), x)</code>. Between <code>a</code> and <code>b</code>, with <code>a &lt; b</code>. All arguments are dimensionless real numbers; <code>x</code> may be an array (element by element).</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Uniform</code>, <code>Distributions.pdf</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>a</code> has the units of <code>x</code>; <code>b</code> has the units of <code>x</code>. Result: units of <code>1/x</code>.</dd><dt>Notes</dt><dd><code>pdf(Uniform(a, b), x)</code>. Between <code>a</code> and <code>b</code>, with <code>a &lt; b</code>. The arguments are real numbers; <code>x</code> may be an array (element by element).</dd></dl>
 </section>
 <section class="function" id="f-dweibull">
 <h3><code>dweibull</code></h3>
@@ -202,7 +202,7 @@
 <h3><code>pcauchy</code></h3>
 <p class="signature"><code>pcauchy(x, l, s)</code></p>
 <p>Cumulative probability, Cauchy distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Cauchy</code>, <code>Distributions.cdf</code></dd><dt>Notes</dt><dd><code>cdf(Cauchy(l, s), x)</code>, the probability of a value up to x. Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Cauchy</code>, <code>Distributions.cdf</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>l</code> has the units of <code>x</code>; <code>s</code> has the units of <code>x</code>. Result: a pure number.</dd><dt>Notes</dt><dd><code>cdf(Cauchy(l, s), x)</code>, the probability of a value up to x. Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
 </section>
 <section class="function" id="f-pchisq">
 <h3><code>pchisq</code></h3>
@@ -214,7 +214,7 @@
 <h3><code>pexp</code></h3>
 <p class="signature"><code>pexp(x, r)</code></p>
 <p>Cumulative probability, exponential distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Exponential</code>, <code>Distributions.cdf</code></dd><dt>Notes</dt><dd><code>cdf(Exponential(1/r), x)</code>, the probability of a value up to x. The parameter is the <strong>rate</strong> <code>r</code>, density <code>r·e^(−r·x)</code>. Julia's <code>Exponential(θ)</code> takes the scale θ = 1/r.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Exponential</code>, <code>Distributions.cdf</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>r</code> has the units of <code>1/x</code>. Result: a pure number.</dd><dt>Notes</dt><dd><code>cdf(Exponential(1/r), x)</code>, the probability of a value up to x. The parameter is the <strong>rate</strong> <code>r</code>, density <code>r·e^(−r·x)</code>. Julia's <code>Exponential(θ)</code> takes the scale θ = 1/r.</dd></dl>
 </section>
 <section class="function" id="f-pF">
 <h3><code>pF</code></h3>
@@ -250,7 +250,7 @@
 <h3><code>plogis</code></h3>
 <p class="signature"><code>plogis(x, l, s)</code></p>
 <p>Cumulative probability, logistic distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Logistic</code>, <code>Distributions.cdf</code></dd><dt>Notes</dt><dd><code>cdf(Logistic(l, s), x)</code>, the probability of a value up to x. Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Logistic</code>, <code>Distributions.cdf</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>l</code> has the units of <code>x</code>; <code>s</code> has the units of <code>x</code>. Result: a pure number.</dd><dt>Notes</dt><dd><code>cdf(Logistic(l, s), x)</code>, the probability of a value up to x. Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
 </section>
 <section class="function" id="f-pnbinom">
 <h3><code>pnbinom</code></h3>
@@ -262,7 +262,7 @@
 <h3><code>pnorm</code></h3>
 <p class="signature"><code>pnorm(x, μ, σ)</code></p>
 <p>Cumulative probability, normal distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Normal</code>, <code>Distributions.cdf</code></dd><dt>Notes</dt><dd><code>cdf(Normal(μ, σ), x)</code>, the probability of a value up to x. Mean <code>μ</code>, standard deviation <code>σ</code> &gt; 0.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Normal</code>, <code>Distributions.cdf</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>μ</code> has the units of <code>x</code>; <code>σ</code> has the units of <code>x</code>. Result: a pure number.</dd><dt>Notes</dt><dd><code>cdf(Normal(μ, σ), x)</code>, the probability of a value up to x. Mean <code>μ</code>, standard deviation <code>σ</code> &gt; 0.</dd></dl>
 </section>
 <section class="function" id="f-ppois">
 <h3><code>ppois</code></h3>
@@ -280,7 +280,7 @@
 <h3><code>punif</code></h3>
 <p class="signature"><code>punif(x, a, b)</code></p>
 <p>Cumulative probability, uniform distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Uniform</code>, <code>Distributions.cdf</code></dd><dt>Notes</dt><dd><code>cdf(Uniform(a, b), x)</code>, the probability of a value up to x. Between <code>a</code> and <code>b</code>, with <code>a &lt; b</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Uniform</code>, <code>Distributions.cdf</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>a</code> has the units of <code>x</code>; <code>b</code> has the units of <code>x</code>. Result: a pure number.</dd><dt>Notes</dt><dd><code>cdf(Uniform(a, b), x)</code>, the probability of a value up to x. Between <code>a</code> and <code>b</code>, with <code>a &lt; b</code>.</dd></dl>
 </section>
 <section class="function" id="f-pweibull">
 <h3><code>pweibull</code></h3>
@@ -304,7 +304,7 @@
 <h3><code>qcauchy</code></h3>
 <p class="signature"><code>qcauchy(p, l, s)</code></p>
 <p>Inverse cumulative probability, Cauchy distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Cauchy</code>, <code>Distributions.quantile</code></dd><dt>Notes</dt><dd><code>quantile(Cauchy(l, s), p)</code>, the inverse of <code>pcauchy</code>; <code>p</code> between 0 and 1. Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Cauchy</code>, <code>Distributions.quantile</code></dd><dt>Units</dt><dd><code>l</code> may have units; <code>p</code> has no units; <code>s</code> has the units of <code>l</code>. Result: units of <code>l</code>.</dd><dt>Notes</dt><dd><code>quantile(Cauchy(l, s), p)</code>, the inverse of <code>pcauchy</code>; <code>p</code> between 0 and 1. Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
 </section>
 <section class="function" id="f-qchisq">
 <h3><code>qchisq</code></h3>
@@ -316,7 +316,7 @@
 <h3><code>qexp</code></h3>
 <p class="signature"><code>qexp(p, r)</code></p>
 <p>Inverse cumulative probability, exponential distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Exponential</code>, <code>Distributions.quantile</code></dd><dt>Notes</dt><dd><code>quantile(Exponential(1/r), p)</code>, the inverse of <code>pexp</code>; <code>p</code> between 0 and 1. The parameter is the <strong>rate</strong> <code>r</code>, density <code>r·e^(−r·x)</code>. Julia's <code>Exponential(θ)</code> takes the scale θ = 1/r.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Exponential</code>, <code>Distributions.quantile</code></dd><dt>Units</dt><dd><code>r</code> may have units; <code>p</code> has no units. Result: units of <code>1/r</code>.</dd><dt>Notes</dt><dd><code>quantile(Exponential(1/r), p)</code>, the inverse of <code>pexp</code>; <code>p</code> between 0 and 1. The parameter is the <strong>rate</strong> <code>r</code>, density <code>r·e^(−r·x)</code>. Julia's <code>Exponential(θ)</code> takes the scale θ = 1/r.</dd></dl>
 </section>
 <section class="function" id="f-qF">
 <h3><code>qF</code></h3>
@@ -352,7 +352,7 @@
 <h3><code>qlogis</code></h3>
 <p class="signature"><code>qlogis(p, l, s)</code></p>
 <p>Inverse cumulative probability, logistic distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Logistic</code>, <code>Distributions.quantile</code></dd><dt>Notes</dt><dd><code>quantile(Logistic(l, s), p)</code>, the inverse of <code>plogis</code>; <code>p</code> between 0 and 1. Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Logistic</code>, <code>Distributions.quantile</code></dd><dt>Units</dt><dd><code>l</code> may have units; <code>p</code> has no units; <code>s</code> has the units of <code>l</code>. Result: units of <code>l</code>.</dd><dt>Notes</dt><dd><code>quantile(Logistic(l, s), p)</code>, the inverse of <code>plogis</code>; <code>p</code> between 0 and 1. Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
 </section>
 <section class="function" id="f-qnbinom">
 <h3><code>qnbinom</code></h3>
@@ -364,7 +364,7 @@
 <h3><code>qnorm</code></h3>
 <p class="signature"><code>qnorm(p, μ, σ)</code></p>
 <p>Inverse cumulative probability, normal distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Normal</code>, <code>Distributions.quantile</code></dd><dt>Notes</dt><dd><code>quantile(Normal(μ, σ), p)</code>, the inverse of <code>pnorm</code>; <code>p</code> between 0 and 1. Mean <code>μ</code>, standard deviation <code>σ</code> &gt; 0.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Normal</code>, <code>Distributions.quantile</code></dd><dt>Units</dt><dd><code>μ</code> may have units; <code>p</code> has no units; <code>σ</code> has the units of <code>μ</code>. Result: units of <code>μ</code>.</dd><dt>Notes</dt><dd><code>quantile(Normal(μ, σ), p)</code>, the inverse of <code>pnorm</code>; <code>p</code> between 0 and 1. Mean <code>μ</code>, standard deviation <code>σ</code> &gt; 0.</dd></dl>
 </section>
 <section class="function" id="f-qpois">
 <h3><code>qpois</code></h3>
@@ -382,7 +382,7 @@
 <h3><code>qunif</code></h3>
 <p class="signature"><code>qunif(p, a, b)</code></p>
 <p>Inverse cumulative probability, uniform distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Uniform</code>, <code>Distributions.quantile</code></dd><dt>Notes</dt><dd><code>quantile(Uniform(a, b), p)</code>, the inverse of <code>punif</code>; <code>p</code> between 0 and 1. Between <code>a</code> and <code>b</code>, with <code>a &lt; b</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Uniform</code>, <code>Distributions.quantile</code></dd><dt>Units</dt><dd><code>a</code> may have units; <code>p</code> has no units; <code>b</code> has the units of <code>a</code>. Result: units of <code>a</code>.</dd><dt>Notes</dt><dd><code>quantile(Uniform(a, b), p)</code>, the inverse of <code>punif</code>; <code>p</code> between 0 and 1. Between <code>a</code> and <code>b</code>, with <code>a &lt; b</code>.</dd></dl>
 </section>
 <section class="function" id="f-qweibull">
 <h3><code>qweibull</code></h3>
@@ -406,7 +406,7 @@
 <h3><code>rcauchy</code></h3>
 <p class="signature"><code>rcauchy(m, l, s)</code></p>
 <p>Vector of m random numbers, Cauchy distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Cauchy</code>, <code>Distributions.rand</code></dd><dt>Notes</dt><dd>A column of <code>m</code> random numbers, <code>rand(rng, Cauchy(l, s), m)</code>, drawn from Equavela's shared random generator (see <code>Seed</code>). Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Cauchy</code>, <code>Distributions.rand</code></dd><dt>Units</dt><dd><code>l</code> may have units; <code>s</code> has the units of <code>l</code>. Result: units of <code>l</code>.</dd><dt>Notes</dt><dd>A column of <code>m</code> random numbers, <code>rand(rng, Cauchy(l, s), m)</code>, drawn from Equavela's shared random generator (see <code>Seed</code>). Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
 </section>
 <section class="function" id="f-rchisq">
 <h3><code>rchisq</code></h3>
@@ -418,7 +418,7 @@
 <h3><code>rexp</code></h3>
 <p class="signature"><code>rexp(m, r)</code></p>
 <p>Vector of m random numbers, exponential distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Exponential</code>, <code>Distributions.rand</code></dd><dt>Notes</dt><dd>A column of <code>m</code> random numbers, <code>rand(rng, Exponential(1/r), m)</code>, drawn from Equavela's shared random generator (see <code>Seed</code>). The parameter is the <strong>rate</strong> <code>r</code>, density <code>r·e^(−r·x)</code>. Julia's <code>Exponential(θ)</code> takes the scale θ = 1/r.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Exponential</code>, <code>Distributions.rand</code></dd><dt>Units</dt><dd><code>r</code> may have units. Result: units of <code>1/r</code>.</dd><dt>Notes</dt><dd>A column of <code>m</code> random numbers, <code>rand(rng, Exponential(1/r), m)</code>, drawn from Equavela's shared random generator (see <code>Seed</code>). The parameter is the <strong>rate</strong> <code>r</code>, density <code>r·e^(−r·x)</code>. Julia's <code>Exponential(θ)</code> takes the scale θ = 1/r.</dd></dl>
 </section>
 <section class="function" id="f-rF">
 <h3><code>rF</code></h3>
@@ -454,7 +454,7 @@
 <h3><code>rlogis</code></h3>
 <p class="signature"><code>rlogis(m, l, s)</code></p>
 <p>Vector of m random numbers, logistic distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Logistic</code>, <code>Distributions.rand</code></dd><dt>Notes</dt><dd>A column of <code>m</code> random numbers, <code>rand(rng, Logistic(l, s), m)</code>, drawn from Equavela's shared random generator (see <code>Seed</code>). Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Logistic</code>, <code>Distributions.rand</code></dd><dt>Units</dt><dd><code>l</code> may have units; <code>s</code> has the units of <code>l</code>. Result: units of <code>l</code>.</dd><dt>Notes</dt><dd>A column of <code>m</code> random numbers, <code>rand(rng, Logistic(l, s), m)</code>, drawn from Equavela's shared random generator (see <code>Seed</code>). Location <code>l</code>, scale <code>s</code> &gt; 0.</dd></dl>
 </section>
 <section class="function" id="f-rnbinom">
 <h3><code>rnbinom</code></h3>
@@ -466,13 +466,13 @@
 <h3><code>rnd</code></h3>
 <p class="signature"><code>rnd(x)</code></p>
 <p>Uniformly distributed random scalar between 0 and x.</p>
-<dl><dt>Julia</dt><dd><code>Random.rand</code></dd><dt>Notes</dt><dd>One uniformly distributed number in [0, x) from the shared generator: <code>rand(rng)·x</code>. Each evaluation gives a new number.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Random.rand</code></dd><dt>Units</dt><dd><code>x</code> may have units. Result: units of <code>x</code>.</dd><dt>Notes</dt><dd>One uniformly distributed number in [0, x) from the shared generator: <code>rand(rng)·x</code>. Each evaluation gives a new number.</dd></dl>
 </section>
 <section class="function" id="f-rnorm">
 <h3><code>rnorm</code></h3>
 <p class="signature"><code>rnorm(m, μ, σ)</code></p>
 <p>Vector of m random numbers, normal distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Normal</code>, <code>Distributions.rand</code></dd><dt>Notes</dt><dd>A column of <code>m</code> random numbers from the normal distribution with mean <code>μ</code> and standard deviation <code>σ</code>, from the shared random generator. Only the distribution is guaranteed, not particular values.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Normal</code>, <code>Distributions.rand</code></dd><dt>Units</dt><dd><code>μ</code> may have units; <code>σ</code> has the units of <code>μ</code>. Result: units of <code>μ</code>.</dd><dt>Notes</dt><dd>A column of <code>m</code> random numbers from the normal distribution with mean <code>μ</code> and standard deviation <code>σ</code>, from the shared random generator. Only the distribution is guaranteed, not particular values.</dd></dl>
 </section>
 <section class="function" id="f-rpois">
 <h3><code>rpois</code></h3>
@@ -490,7 +490,7 @@
 <h3><code>runif</code></h3>
 <p class="signature"><code>runif(m, a, b)</code></p>
 <p>Vector of m random numbers, uniform distribution.</p>
-<dl><dt>Julia</dt><dd><code>Distributions.Uniform</code>, <code>Distributions.rand</code></dd><dt>Notes</dt><dd>A column of <code>m</code> random numbers, <code>rand(rng, Uniform(a, b), m)</code>, drawn from Equavela's shared random generator (see <code>Seed</code>). Between <code>a</code> and <code>b</code>, with <code>a &lt; b</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Distributions.Uniform</code>, <code>Distributions.rand</code></dd><dt>Units</dt><dd><code>a</code> may have units; <code>b</code> has the units of <code>a</code>. Result: units of <code>a</code>.</dd><dt>Notes</dt><dd>A column of <code>m</code> random numbers, <code>rand(rng, Uniform(a, b), m)</code>, drawn from Equavela's shared random generator (see <code>Seed</code>). Between <code>a</code> and <code>b</code>, with <code>a &lt; b</code>.</dd></dl>
 </section>
 <section class="function" id="f-rweibull">
 <h3><code>rweibull</code></h3>

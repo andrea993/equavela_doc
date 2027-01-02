@@ -87,8 +87,8 @@ for (const runtime of fs.readdirSync(path.join(APP, "kernel"))) {
   if (!fs.existsSync(file)) continue;
   for (const line of read(file).split(/\r?\n/)) {
     if (!line || line.startsWith("#")) continue;
-    const [name, , units] = line.split("\t");
-    resultUnits.set(name, units.split(";").map((unit) => unit.trim()));
+    const [name, args, units] = line.split("\t");
+    resultUnits.set(name, { args, units });
   }
 }
 const missing = catalogue.filter((entry) => !notes.has(entry.name)).map((entry) => entry.name);
@@ -272,6 +272,31 @@ for (const [cmd, entry] of titles) {
   if (entry.keywords) index.push({ t: entry.title, u: "commands.html", k: "Command", x: entry.keywords + " " + cmd });
 }
 
+// A row of the table of units in words. A row with an asterisk has its sentences ready.
+function unitsText({ args, units }) {
+  if (args === "*") return escape(units);
+  const code = (text) => `<code>${escape(text)}</code>`;
+  const named = args.split(" ").filter((arg) => arg !== "-").map((arg) => arg.split("="));
+  const own = named.filter((arg) => arg.length === 1).map(([name]) => name);
+  const tied = named.filter((arg) => arg.length === 2).map(([name, as]) =>
+    as === "1" ? `${code(name)} has no units`
+      : as === "result" ? `${code(name)} has the units of the result`
+      : `${code(name)} has the units of ${code(as)}`);
+  const list = own.map((name) => code(name.replace("…", ", …")));
+  const many = list.length > 1 || own[0].endsWith("…");
+  const may = `${list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0]} may have units${
+    own[0].endsWith("…") ? ", the same for all" : many ? ", each its own" : ""}`;
+  const elements = units.split(";").map((unit) => unit.trim());
+  const described = elements.map((unit) => {
+    if (unit === "…") return "and so on";
+    const repeated = unit.endsWith(" …");
+    const text = repeated ? unit.slice(0, -2) : unit;
+    return `${text === "1" ? "a pure number" : `units of ${code(text)}`}${repeated ? " (one or more)" : ""}`;
+  });
+  const power = units.includes("^k") ? `, with ${code("k")} from 0` : "";
+  return `${[may, ...tied].join("; ")}. Result: ${described.join("; ")}${power}.`;
+}
+
 function functionEntry(entry) {
   const note = notes.get(entry.name) ?? { julia: "", detail: "" };
   const julia = note.julia
@@ -280,10 +305,8 @@ function functionEntry(entry) {
         .map((item) => `<code>${escape(item)}</code>`)
         .join(", ")}</dd>`
     : "";
-  const described = (resultUnits.get(entry.name) ?? []).map((unit) =>
-    unit === "1" ? "a pure number" : `units of <code>${escape(unit)}</code>`,
-  );
-  const units = described.length ? `<dt>Units</dt><dd>The data may have units. Result: ${described.join("; ")}.</dd>` : "";
+  const row = resultUnits.get(entry.name);
+  const units = row ? `<dt>Units</dt><dd>${unitsText(row)}</dd>` : "";
   const detail = note.detail ? `<dt>Notes</dt><dd>${note.detail}</dd>` : "";
   return `<section class="function" id="${anchor(entry.name)}">
 <h3><code>${escape(entry.name)}</code></h3>
@@ -316,6 +339,7 @@ for (const entry of all) {
 }
 const functionsIndex = `<h1>Functions</h1>
 <p>Equavela has ${catalogue.length} built-in functions. Each entry gives the call, what it returns, the Julia function or package that computes it and, where Equavela differs from that Julia function, how. Built-in names are case sensitive. Functions of any Julia package can also be called directly; see <a href="../julia.html">Julia in worksheets</a>.</p>
+<p>The <strong>Units</strong> of an entry tell which data may have units and the units of the result. A function takes units when the same data written in other units give the same quantity; the elements of one argument must have the same units. A calculating function with no such line takes plain numbers.</p>
 <h2 id="by-category">By category</h2>
 <ul class="columns">
 ${categories.map((category) => `<li><a href="${slug(category)}.html">${escape(category)}</a> <span class="count">${catalogue.filter((entry) => entry.category === category).length}</span></li>`).join("\n")}

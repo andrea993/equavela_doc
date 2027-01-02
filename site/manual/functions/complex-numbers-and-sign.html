@@ -82,55 +82,55 @@
 <h3><code>abs</code></h3>
 <p class="signature"><code>abs(x)</code></p>
 <p>Absolute value of a number, magnitude of a complex number, or element-wise for arrays.</p>
-<dl><dt>Julia</dt><dd><code>Base.abs</code></dd><dt>Notes</dt><dd>Absolute value or complex modulus, element by element on arrays. The operator <code>|x|</code> differs on arrays: it gives the length of a vector and the determinant of a square matrix.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.abs</code></dd><dt>Units</dt><dd><code>x</code> may have units. Result: units of <code>x</code>.</dd><dt>Notes</dt><dd>Absolute value or complex modulus, element by element on arrays. The operator <code>|x|</code> differs on arrays: it gives the length of a vector and the determinant of a square matrix.</dd></dl>
 </section>
 <section class="function" id="f-angle">
 <h3><code>angle</code></h3>
 <p class="signature"><code>angle(x, y)</code></p>
 <p>Polar angle of point (x, y), 0 to 2*pi (excl.).</p>
-<dl><dt>Julia</dt><dd><code>Base.atan</code></dd><dt>Notes</dt><dd>The angle of the point (x, y) in [0, 2π), measured counter-clockwise from the positive x axis; Julia's <code>atan(y, x)</code> plus 2π when negative. (0, 0) is an error.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.atan</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>y</code> has the units of <code>x</code>. Result: a pure number.</dd><dt>Notes</dt><dd>The angle of the point (x, y) in [0, 2π), measured counter-clockwise from the positive x axis; Julia's <code>atan(y, x)</code> plus 2π when negative. (0, 0) is an error.</dd></dl>
 </section>
 <section class="function" id="f-arg">
 <h3><code>arg</code></h3>
 <p class="signature"><code>arg(z)</code></p>
 <p>Principal argument, -pi to pi inclusive.</p>
-<dl><dt>Julia</dt><dd><code>Base.angle</code></dd><dt>Notes</dt><dd>The principal argument in (−π, π], as Julia's <code>angle</code>; <code>arg(0) = 0</code>. Units are ignored.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.angle</code></dd><dt>Units</dt><dd><code>z</code> may have units. Result: a pure number.</dd><dt>Notes</dt><dd>The principal argument in (−π, π], as Julia's <code>angle</code>; <code>arg(0) = 0</code>. Units are ignored.</dd></dl>
 </section>
 <section class="function" id="f-atan2">
 <h3><code>atan2</code></h3>
 <p class="signature"><code>atan2(x, y)</code></p>
 <p>Angle of point (x, y), -pi to pi (excl. -pi).</p>
-<dl><dt>Julia</dt><dd><code>Base.atan</code></dd><dt>Notes</dt><dd><code>atan2(x, y)</code> is Julia's <code>atan(y, x)</code>: note that <strong>x comes first</strong> here and second in Julia. The result is in (−π, π]; both arguments need the same unit; (0, 0) is an error.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.atan</code></dd><dt>Units</dt><dd><code>x</code> may have units; <code>y</code> has the units of <code>x</code>. Result: a pure number.</dd><dt>Notes</dt><dd><code>atan2(x, y)</code> is Julia's <code>atan(y, x)</code>: note that <strong>x comes first</strong> here and second in Julia. The result is in (−π, π]; both arguments need the same unit; (0, 0) is an error.</dd></dl>
 </section>
 <section class="function" id="f-csgn">
 <h3><code>csgn</code></h3>
 <p class="signature"><code>csgn(z)</code></p>
 <p>Half-plane of z: 0 at 0, 1 for right half-plane (or on positive imaginary axis), -1 otherwise.</p>
-<dl><dt>Notes</dt><dd>1 when <code>z</code> is in the right half-plane or on the positive imaginary axis, −1 otherwise, 0 at 0.</dd></dl>
+<dl><dt>Units</dt><dd><code>z</code> may have units. Result: a pure number.</dd><dt>Notes</dt><dd>1 when <code>z</code> is in the right half-plane or on the positive imaginary axis, −1 otherwise, 0 at 0.</dd></dl>
 </section>
 <section class="function" id="f-Im">
 <h3><code>Im</code></h3>
 <p class="signature"><code>Im(Z)</code></p>
 <p>Imaginary part.</p>
-<dl><dt>Julia</dt><dd><code>Base.imag</code></dd><dt>Notes</dt><dd>Element by element.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.imag</code></dd><dt>Units</dt><dd><code>Z</code> may have units. Result: units of <code>Z</code>.</dd><dt>Notes</dt><dd>Element by element.</dd></dl>
 </section>
 <section class="function" id="f-Re">
 <h3><code>Re</code></h3>
 <p class="signature"><code>Re(Z)</code></p>
 <p>Real part of a scalar or matrix.</p>
-<dl><dt>Julia</dt><dd><code>Base.real</code></dd><dt>Notes</dt><dd>Element by element.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.real</code></dd><dt>Units</dt><dd><code>Z</code> may have units. Result: units of <code>Z</code>.</dd><dt>Notes</dt><dd>Element by element.</dd></dl>
 </section>
 <section class="function" id="f-sign">
 <h3><code>sign</code></h3>
 <p class="signature"><code>sign(x)</code></p>
 <p>Sign of a real number: -1, 0, 1.</p>
-<dl><dt>Julia</dt><dd><code>Base.sign</code></dd><dt>Notes</dt><dd>−1, 0 or 1 for a real number; units are ignored. Complex numbers are an error (use <code>signum</code>).</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.sign</code></dd><dt>Units</dt><dd><code>x</code> may have units. Result: a pure number.</dd><dt>Notes</dt><dd>−1, 0 or 1 for a real number; units are ignored. Complex numbers are an error (use <code>signum</code>).</dd></dl>
 </section>
 <section class="function" id="f-signum">
 <h3><code>signum</code></h3>
 <p class="signature"><code>signum(z, [x])</code></p>
 <p>Vectorized sign of a real or complex number.</p>
-<dl><dt>Julia</dt><dd><code>Base.sign</code></dd><dt>Notes</dt><dd><code>z/|z|</code>, also for complex <code>z</code> (as Julia's <code>sign</code> of a complex number); at 0 it returns the optional second argument, 1 by default, where Julia returns 0.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.sign</code></dd><dt>Units</dt><dd>The units of z do not count. Result: a pure number.</dd><dt>Notes</dt><dd><code>z/|z|</code>, also for complex <code>z</code> (as Julia's <code>sign</code> of a complex number); at 0 it returns the optional second argument, 1 by default, where Julia returns 0.</dd></dl>
 </section>
 <footer class="manual-footer">Mathcad® is a registered trademark of PTC Inc. Equavela is an independent open-source project and is not affiliated with, endorsed by, or sponsored by PTC Inc.</footer>
 </main>

@@ -88,55 +88,55 @@
 <h3><code>cfft</code></h3>
 <p class="signature"><code>cfft(v)</code></p>
 <p>Deprecated legacy name, replaced by dft.</p>
-<dl><dt>Julia</dt><dd><code>FFTW.ifft</code></dd><dt>Notes</dt><dd>An older transform convention: the positive exponent, scaled by <code>1/√n</code>, that is <code>ifft(x)·√n</code>. Kept for older worksheets; use <code>dft</code> for new work.</dd></dl>
+<dl><dt>Julia</dt><dd><code>FFTW.ifft</code></dd><dt>Units</dt><dd><code>v</code> may have units. Result: units of <code>v</code>.</dd><dt>Notes</dt><dd>An older transform convention: the positive exponent, scaled by <code>1/√n</code>, that is <code>ifft(x)·√n</code>. Kept for older worksheets; use <code>dft</code> for new work.</dd></dl>
 </section>
 <section class="function" id="f-cpt">
 <h3><code>cpt</code></h3>
 <p class="signature"><code>cpt(a, n)</code></p>
 <p>Local cosine packet table, n levels.</p>
-<dl><dt>Julia</dt><dd><code>FFTW.r2r</code></dd><dt>Notes</dt><dd>The local cosine packet table: a column of <code>n + 1</code> vectors, levels 0 to n. Level l cuts the periodic signal into 2<sup>l</sup> blocks, folds it smoothly at the block boundaries and applies an orthonormal DCT-IV (<code>FFTW.r2r(…, REDFT11)</code>) to each block. The length must be a multiple of 2<sup>n+1</sup>; matrices are transformed along columns, then rows.</dd></dl>
+<dl><dt>Julia</dt><dd><code>FFTW.r2r</code></dd><dt>Units</dt><dd><code>a</code> may have units. Result: units of <code>a</code>.</dd><dt>Notes</dt><dd>The local cosine packet table: a column of <code>n + 1</code> vectors, levels 0 to n. Level l cuts the periodic signal into 2<sup>l</sup> blocks, folds it smoothly at the block boundaries and applies an orthonormal DCT-IV (<code>FFTW.r2r(…, REDFT11)</code>) to each block. The length must be a multiple of 2<sup>n+1</sup>; matrices are transformed along columns, then rows.</dd></dl>
 </section>
 <section class="function" id="f-dft">
 <h3><code>dft</code></h3>
 <p class="signature"><code>dft(A)</code></p>
 <p>Forward Fourier transform of a complex vector or matrix.</p>
-<dl><dt>Julia</dt><dd><code>FFTW.fft</code></dd><dt>Notes</dt><dd>The discrete Fourier transform <code>Σ x[k]·e^(−2πi·jk/n)</code> without normalisation, exactly <code>fft(x)</code>. A matrix is transformed along both dimensions. The result keeps the shape of the input; units are kept. Element 0 of the result is the zero frequency.</dd></dl>
+<dl><dt>Julia</dt><dd><code>FFTW.fft</code></dd><dt>Units</dt><dd><code>A</code> may have units. Result: units of <code>A</code>.</dd><dt>Notes</dt><dd>The discrete Fourier transform <code>Σ x[k]·e^(−2πi·jk/n)</code> without normalisation, exactly <code>fft(x)</code>. A matrix is transformed along both dimensions. The result keeps the shape of the input; units are kept. Element 0 of the result is the zero frequency.</dd></dl>
 </section>
 <section class="function" id="f-dftr">
 <h3><code>dftr</code></h3>
 <p class="signature"><code>dftr(B)</code></p>
 <p>Forward Fourier transform of real data.</p>
-<dl><dt>Julia</dt><dd><code>FFTW.fft</code></dd><dt>Notes</dt><dd>The transform of real data: only the non-negative frequencies, <code>n/2 + 1</code> values for n samples, as Julia's <code>rfft</code>. The length (or the number of columns of a matrix) must be even; imaginary parts are ignored.</dd></dl>
+<dl><dt>Julia</dt><dd><code>FFTW.fft</code></dd><dt>Units</dt><dd><code>B</code> may have units. Result: units of <code>B</code>.</dd><dt>Notes</dt><dd>The transform of real data: only the non-negative frequencies, <code>n/2 + 1</code> values for n samples, as Julia's <code>rfft</code>. The length (or the number of columns of a matrix) must be even; imaginary parts are ignored.</dd></dl>
 </section>
 <section class="function" id="f-icfft">
 <h3><code>icfft</code></h3>
 <p class="signature"><code>icfft(v)</code></p>
 <p>Deprecated legacy name, replaced by idft.</p>
-<dl><dt>Julia</dt><dd><code>FFTW.fft</code></dd><dt>Notes</dt><dd>The inverse of <code>cfft</code>: <code>fft(x)/√n</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>FFTW.fft</code></dd><dt>Units</dt><dd><code>v</code> may have units. Result: units of <code>v</code>.</dd><dt>Notes</dt><dd>The inverse of <code>cfft</code>: <code>fft(x)/√n</code>.</dd></dl>
 </section>
 <section class="function" id="f-idft">
 <h3><code>idft</code></h3>
 <p class="signature"><code>idft(Z)</code></p>
 <p>Inverse of dft.</p>
-<dl><dt>Julia</dt><dd><code>FFTW.ifft</code></dd><dt>Notes</dt><dd>The inverse of <code>dft</code>, dividing by the number of elements, as <code>ifft</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>FFTW.ifft</code></dd><dt>Units</dt><dd><code>Z</code> may have units. Result: units of <code>Z</code>.</dd><dt>Notes</dt><dd>The inverse of <code>dft</code>, dividing by the number of elements, as <code>ifft</code>.</dd></dl>
 </section>
 <section class="function" id="f-idftr">
 <h3><code>idftr</code></h3>
 <p class="signature"><code>idftr(Z)</code></p>
 <p>Inverse of dftr.</p>
-<dl><dt>Julia</dt><dd><code>FFTW.ifft</code></dd><dt>Notes</dt><dd>The inverse of <code>dftr</code>: rebuilds the even-length real signal from the non-negative frequencies, as <code>irfft(z, 2(length(z) − 1))</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>FFTW.ifft</code></dd><dt>Units</dt><dd><code>Z</code> may have units. Result: units of <code>Z</code>.</dd><dt>Notes</dt><dd>The inverse of <code>dftr</code>: rebuilds the even-length real signal from the non-negative frequencies, as <code>irfft(z, 2(length(z) − 1))</code>.</dd></dl>
 </section>
 <section class="function" id="f-iwave">
 <h3><code>iwave</code></h3>
 <p class="signature"><code>iwave(u)</code></p>
 <p>Inverse wavelet transform.</p>
-<dl><dt>Notes</dt><dd>The exact inverse of <code>wave</code>.</dd></dl>
+<dl><dt>Units</dt><dd><code>u</code> may have units. Result: units of <code>u</code>.</dd><dt>Notes</dt><dd>The exact inverse of <code>wave</code>.</dd></dl>
 </section>
 <section class="function" id="f-wave">
 <h3><code>wave</code></h3>
 <p class="signature"><code>wave(v)</code></p>
 <p>Daubechies four-coefficient wavelet transform.</p>
-<dl><dt>Notes</dt><dd>The discrete wavelet transform with the four-coefficient Daubechies wavelet, as a pyramid down to two smooth coefficients. The length must be a power of two. Implemented directly; Julia's <code>Wavelets.jl</code> orders the coefficients differently.</dd></dl>
+<dl><dt>Units</dt><dd><code>v</code> may have units. Result: units of <code>v</code>.</dd><dt>Notes</dt><dd>The discrete wavelet transform with the four-coefficient Daubechies wavelet, as a pyramid down to two smooth coefficients. The length must be a power of two. Implemented directly; Julia's <code>Wavelets.jl</code> orders the coefficients differently.</dd></dl>
 </section>
 <footer class="manual-footer">Mathcad® is a registered trademark of PTC Inc. Equavela is an independent open-source project and is not affiliated with, endorsed by, or sponsored by PTC Inc.</footer>
 </main>

@@ -88,7 +88,7 @@
 <h3><code>Ceil</code></h3>
 <p class="signature"><code>Ceil(z, y)</code></p>
 <p>Smallest multiple of y &gt;= z.</p>
-<dl><dt>Julia</dt><dd><code>Base.ceil</code></dd><dt>Notes</dt><dd><code>ceil(z/y)·y</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.ceil</code></dd><dt>Units</dt><dd><code>z</code> may have units; <code>y</code> has the units of <code>z</code>. Result: units of <code>z</code>.</dd><dt>Notes</dt><dd><code>ceil(z/y)·y</code>.</dd></dl>
 </section>
 <section class="function" id="f-floor">
 <h3><code>floor</code></h3>
@@ -100,7 +100,7 @@
 <h3><code>Floor</code></h3>
 <p class="signature"><code>Floor(z, y)</code></p>
 <p>Greatest multiple of y &lt;= z.</p>
-<dl><dt>Julia</dt><dd><code>Base.floor</code></dd><dt>Notes</dt><dd><code>floor(z/y)·y</code>: the greatest multiple of <code>y</code> not above <code>z</code>. Useful with units: <code>Floor(1.234 m, 5 cm) = 1.2 m</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.floor</code></dd><dt>Units</dt><dd><code>z</code> may have units; <code>y</code> has the units of <code>z</code>. Result: units of <code>z</code>.</dd><dt>Notes</dt><dd><code>floor(z/y)·y</code>: the greatest multiple of <code>y</code> not above <code>z</code>. Useful with units: <code>Floor(1.234 m, 5 cm) = 1.2 m</code>.</dd></dl>
 </section>
 <section class="function" id="f-round">
 <h3><code>round</code></h3>
@@ -112,7 +112,7 @@
 <h3><code>Round</code></h3>
 <p class="signature"><code>Round(z, y)</code></p>
 <p>round(z/y)*y, nearest multiple of y.</p>
-<dl><dt>Julia</dt><dd><code>Base.round</code></dd><dt>Notes</dt><dd><code>round(z/y)·y</code> with halves away from zero.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.round</code></dd><dt>Units</dt><dd><code>z</code> may have units; <code>y</code> has the units of <code>z</code>. Result: units of <code>z</code>.</dd><dt>Notes</dt><dd><code>round(z/y)·y</code> with halves away from zero.</dd></dl>
 </section>
 <section class="function" id="f-trunc">
 <h3><code>trunc</code></h3>
@@ -124,7 +124,7 @@
 <h3><code>Trunc</code></h3>
 <p class="signature"><code>Trunc(z, y)</code></p>
 <p>trunc(z/y)*y.</p>
-<dl><dt>Julia</dt><dd><code>Base.trunc</code></dd><dt>Notes</dt><dd><code>trunc(z/y)·y</code>.</dd></dl>
+<dl><dt>Julia</dt><dd><code>Base.trunc</code></dd><dt>Units</dt><dd><code>z</code> may have units; <code>y</code> has the units of <code>z</code>. Result: units of <code>z</code>.</dd><dt>Notes</dt><dd><code>trunc(z/y)·y</code>.</dd></dl>
 </section>
 <footer class="manual-footer">Mathcad® is a registered trademark of PTC Inc. Equavela is an independent open-source project and is not affiliated with, endorsed by, or sponsored by PTC Inc.</footer>
 </main>

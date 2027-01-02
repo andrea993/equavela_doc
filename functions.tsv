@@ -338,15 +338,15 @@ rationalfitnp		As <code>rationalfit</code>, penalising a denominator that approa
 polyfit		Multivariate polynomial regression. The third argument is the degree (all terms up to that total degree), a string naming the terms (<code>"A,AA"</code>: A the first variable, AA its square, AB the product with the second), or a matrix of exponents. The result is a <strong>function of one argument</strong>: a number for one variable, a vector of the variables otherwise.
 polyfitc		The coefficient table of <code>polyfit</code>: a header row and one row per term with coefficient, standard error, confidence limits, variance inflation factor, t value and one-sided p value.
 polyfitstat		The statistics of <code>polyfit</code>: standard deviation, R², adjusted and predicted R², PRESS, Durbin–Watson, the coefficient table, the ANOVA table and per-observation diagnostics (leverage, studentised residuals, Cook's distance, DFFITS).
-genfit		Fits the parameters <code>u</code> of a function <code>F(x, u)</code> by Levenberg–Marquardt, starting at <code>vg</code>. <code>F</code> may return the value followed by its partial derivatives; otherwise they are computed numerically. Compare <code>LsqFit.curve_fit</code> in Julia.
+genfit		Fits the parameters <code>u</code> of a function <code>F(x, u)</code> by Levenberg–Marquardt, starting at <code>vg</code>. <code>F</code> takes the parameters in one column, or one argument for each of them: <code>F(x, b, m)</code>. <code>F</code> may return the value followed by its partial derivatives; otherwise they are computed numerically. Compare <code>LsqFit.curve_fit</code> in Julia.
 expfit		The coefficients <code>[A; b; C]</code> of <code>A·e^(b·x) + C</code>; the guess <code>vg</code> is optional.
 lnfit		The coefficients <code>[a; b]</code> of <code>a·ln(x) + b</code> (a linear fit in ln x).
 logfit		The coefficients of <code>a·ln(x + b) + c</code>.
 lgsfit		The coefficients of the logistic curve <code>a/(1 + b·e^(−c·x))</code>.
 pwrfit		The coefficients of <code>a·x^b + c</code>.
 sinfit		The coefficients of <code>a·sin(x + b) + c</code>.
-LeastSquaresFit		Fits the scalar function <code>F(x, u)</code> and returns, per parameter, <code>[value, lower, upper]</code> with <code>conf</code> confidence limits. Optional: the standard deviations of y (a vector), bounds (a two-column matrix) and the accuracy (a scalar), recognised by their shape.
-confidence		For fitted parameters <code>b</code> of <code>F(x, u)</code>: the half-width of the <code>conf</code> confidence interval of each parameter (first column) and the Student t value used.
+LeastSquaresFit		Fits the scalar function <code>F(x, u)</code>, or <code>F(x, b, m)</code> with one argument for each parameter, and returns, per parameter, <code>[value, lower, upper]</code> with <code>conf</code> confidence limits. Optional: the standard deviations of y (a vector), bounds (a two-column matrix) and the accuracy (a scalar), recognised by their shape.
+confidence		For fitted parameters <code>b</code> of <code>F(x, u)</code>, or of <code>F(x, p, q)</code> with one argument for each parameter: the half-width of the <code>conf</code> confidence interval of each parameter (first column) and the Student t value used.
 linfit		The least-squares coefficients of a linear combination of the basis functions returned (as a column) by <code>F(x)</code>. Julia equivalent: build the design matrix and solve with <code>\</code>.
 multidfit		As <code>genfit</code> for several independent variables: the rows of <code>X</code> are passed to <code>F</code> as column vectors.
 # ---- Solving ----

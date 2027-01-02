@@ -82,7 +82,7 @@
 <h3><code>confidence</code></h3>
 <p class="signature"><code>confidence(vx, vy, F, b, conf)</code></p>
 <p>Confidence limits of fit parameters b.</p>
-<dl><dt>Units</dt><dd>The data may have units. F gets x and the parameters with their units, and b must have the units of the parameters. Result: the units of b, and the Student value is a pure number.</dd><dt>Notes</dt><dd>For fitted parameters <code>b</code> of <code>F(x, u)</code>: the half-width of the <code>conf</code> confidence interval of each parameter (first column) and the Student t value used.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units. F gets x and the parameters with their units, and b must have the units of the parameters. Result: the units of b, and the Student value is a pure number.</dd><dt>Notes</dt><dd>For fitted parameters <code>b</code> of <code>F(x, u)</code>, or of <code>F(x, p, q)</code> with one argument for each parameter: the half-width of the <code>conf</code> confidence interval of each parameter (first column) and the Student t value used.</dd></dl>
 </section>
 <section class="function" id="f-expfit">
 <h3><code>expfit</code></h3>
@@ -94,7 +94,7 @@
 <h3><code>genfit</code></h3>
 <p class="signature"><code>genfit(vx, vy, vg, F)</code></p>
 <p>Levenberg-Marquardt nonlinear fit of F(x, u) with guess vg.</p>
-<dl><dt>Units</dt><dd>The data may have units. F gets x and the parameters with their units, and vg must have the units of the parameters. Result: the units of vg.</dd><dt>Notes</dt><dd>Fits the parameters <code>u</code> of a function <code>F(x, u)</code> by Levenberg–Marquardt, starting at <code>vg</code>. <code>F</code> may return the value followed by its partial derivatives; otherwise they are computed numerically. Compare <code>LsqFit.curve_fit</code> in Julia.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units. F gets x and the parameters with their units, and vg must have the units of the parameters. Result: the units of vg.</dd><dt>Notes</dt><dd>Fits the parameters <code>u</code> of a function <code>F(x, u)</code> by Levenberg–Marquardt, starting at <code>vg</code>. <code>F</code> takes the parameters in one column, or one argument for each of them: <code>F(x, b, m)</code>. <code>F</code> may return the value followed by its partial derivatives; otherwise they are computed numerically. Compare <code>LsqFit.curve_fit</code> in Julia.</dd></dl>
 </section>
 <section class="function" id="f-intercept">
 <h3><code>intercept</code></h3>
@@ -106,7 +106,7 @@
 <h3><code>LeastSquaresFit</code></h3>
 <p class="signature"><code>LeastSquaresFit(vx, vy, F, guess, conf, [Stdy], [LBUB], [Acc])</code></p>
 <p>Nonlinear fit with parameter confidence limits.</p>
-<dl><dt>Units</dt><dd>The data may have units. F gets x and the parameters with their units, and the guess must have the units of the parameters. Result: the units of the guess.</dd><dt>Notes</dt><dd>Fits the scalar function <code>F(x, u)</code> and returns, per parameter, <code>[value, lower, upper]</code> with <code>conf</code> confidence limits. Optional: the standard deviations of y (a vector), bounds (a two-column matrix) and the accuracy (a scalar), recognised by their shape.</dd></dl>
+<dl><dt>Units</dt><dd>The data may have units. F gets x and the parameters with their units, and the guess must have the units of the parameters. Result: the units of the guess.</dd><dt>Notes</dt><dd>Fits the scalar function <code>F(x, u)</code>, or <code>F(x, b, m)</code> with one argument for each parameter, and returns, per parameter, <code>[value, lower, upper]</code> with <code>conf</code> confidence limits. Optional: the standard deviations of y (a vector), bounds (a two-column matrix) and the accuracy (a scalar), recognised by their shape.</dd></dl>
 </section>
 <section class="function" id="f-lgsfit">
 <h3><code>lgsfit</code></h3>

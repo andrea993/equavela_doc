@@ -40,13 +40,13 @@ s = [3; 4]</code></pre>
 <tr><td><code>odesolve(y(t), b) →</code></td><td>Solves the differential equations of the block in closed form; see <a href="#odesolve-symbolic">below</a>.</td></tr>
 </tbody>
 </table>
-<p>By default <code>find</code> and <code>minerr</code> use the Levenberg–Marquardt method on the equation residuals and inequality violations, and <code>minimize</code> and <code>maximize</code> the SLSQP method; the <a href="#solver-tab">Solver tab</a> chooses another algorithm. Results depend on the guesses: a guess on the wrong side of an inequality can lead to another root. <code>Given</code>, <code>find</code> and the other closing functions may be written in any letter case.</p>
+<p>By default <code>find</code> and <code>minerr</code> use the Levenberg–Marquardt method on the equation residuals and inequality violations, then the L-BFGS method when it advances slowly (the fit of a model to data, written as <code>J(a, b) = 0</code> with <code>J</code> the sum of the squared errors), and <code>minimize</code> and <code>maximize</code> the SLSQP method; the <a href="#solver-tab">Solver tab</a> chooses another algorithm. Results depend on the guesses: a guess on the wrong side of an inequality can lead to another root. <code>Given</code>, <code>find</code> and the other closing functions may be written in any letter case.</p>
 
 <h2 id="solver-tab">Choosing the algorithm: the Solver tab</h2>
 <p>Click in the region of <code>find</code>, <code>minerr</code>, <code>minimize</code> or <code>maximize</code>: the contextual <strong>Solver</strong> tab opens in the ribbon. The choice belongs to that region, is saved with the worksheet and recalculates it.</p>
 <table>
 <tr><th>Function</th><th>Algorithm</th><th>Constraints</th></tr>
-<tr><td rowspan="3"><code>find</code>, <code>minerr</code></td><td><em>Automatic</em> (default): Levenberg-Marquardt, then the trust region method if it fails on a square system</td><td>all</td></tr>
+<tr><td rowspan="3"><code>find</code>, <code>minerr</code></td><td><em>Automatic</em> (default): Levenberg-Marquardt, then L-BFGS if it advances slowly, and the trust region method if they fail on a square system</td><td>all</td></tr>
 <tr><td>Levenberg-Marquardt</td><td>all</td></tr>
 <tr><td>Trust region, Newton</td><td>equations only, as many as unknowns</td></tr>
 <tr><td rowspan="9"><code>minimize</code>, <code>maximize</code></td><td><em>Automatic</em> (default): SLSQP, then COBYLA; the penalty method when a constraint is <code>≠</code></td><td>all</td></tr>

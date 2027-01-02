@@ -146,9 +146,9 @@
 </section>
 <section class="function" id="f-sinc">
 <h3><code>sinc</code></h3>
-<p class="signature"><code>sinc(z)</code></p>
-<p>sin(z)/z, 1 at 0.</p>
-<dl><dt>Julia</dt><dd><code>Base.sin</code></dd><dt>Notes</dt><dd><code>sin(z)/z</code> with the value 1 at 0. This is the unnormalised sinc; Julia's <code>sinc(x)</code> is <code>sin(πx)/(πx)</code>. Element by element on arrays.</dd></dl>
+<p class="signature"><code>sinc(z, [N])</code></p>
+<p>sin(π·z)/(π·z), 1 at 0; with N the periodic sin(π·N·z)/(N·sin(π·z)).</p>
+<dl><dt>Julia</dt><dd><code>Base.sinc</code></dd><dt>Notes</dt><dd><code>sin(πz)/(πz)</code> with the value 1 at 0 and 0 at the other integers: the normalised sinc of signal theory, exactly Julia's <code>sinc(x)</code>. For <code>sin(z)/z</code> write <code>sinc(z/π)</code>. With an integer <code>N</code> of at least 1, <code>sinc(z, N)</code> is the periodic sinc <code>sin(πNz)/(N·sin(πz))</code>, the spectrum of <code>N</code> equal samples: 1 at 0 and ±1 at the other integers. Element by element on arrays.</dd></dl>
 </section>
 <section class="function" id="f-tan">
 <h3><code>tan</code></h3>

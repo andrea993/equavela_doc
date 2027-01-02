@@ -93,8 +93,8 @@
 <section class="function" id="f-crosscorr">
 <h3><code>crosscorr</code></h3>
 <p class="signature"><code>crosscorr(S, K, [BC], [OV])</code></p>
-<p>Cross-correlation of an array with a kernel, 1D or 2D: the convolution with the kernel reversed, at the same BC and OV.</p>
-<dl><dt>Units</dt><dd><code>S</code> and <code>K</code> may have units, each its own. Result: units of <code>S·K</code>.</dd><dt>Notes</dt><dd>The cross-correlation: the convolution with the kernel reversed (rotated by 180° for matrices), with the same boundary and overlap options as <code>convolve</code>.</dd></dl>
+<p>Cross-correlation of an array with a kernel, 1D or 2D: the sums of S[n + lag]·conj(K[n]), from the most negative lag.</p>
+<dl><dt>Units</dt><dd><code>S</code> and <code>K</code> may have units, each its own. Result: units of <code>S·K</code>.</dd><dt>Notes</dt><dd>The cross-correlation of signal theory, <code>Σ S[n + lag]·conj(K[n])</code>. For two vectors of <code>n</code> and <code>m</code> elements the lags go in order from <code>−(m − 1)</code> to <code>n − 1</code>, so lag 0 is element <code>m</code> of the result; for matrices the result has the size of the signal. <code>BC</code> is the boundary of <code>convolve</code>; with 1, 2 or 3 the lags go from 0 to <code>n − 1</code>. <code>OV</code> is the initial overlap of the kernel: <code>crosscorr(S, K, 0, 1)</code> puts lag 0 first and the negative lags last.</dd></dl>
 </section>
 <section class="function" id="f-csort">
 <h3><code>csort</code></h3>
